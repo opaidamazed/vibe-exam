@@ -19,8 +19,16 @@ h1{font:400 clamp(42px,6.4vw,72px)/1.08 Lalezar}
 .chip{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:3px 16px;font-size:14px;color:var(--mute);margin-bottom:18px}
 .lead{color:var(--mute);max-width:42ch;margin:14px 0 24px}
 .facts{display:flex;gap:20px;color:var(--mute);font-size:15px;margin-bottom:28px}.facts b{color:var(--paper)}
-input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--paper);font:inherit;font-size:22px;padding:10px 2px;outline:0;transition:border-color .2s}
-input:focus{border-color:var(--sun)}
+input{width:100%;color:var(--paper);font:inherit;font-size:22px;outline:0;transition:border-color .2s,box-shadow .2s}
+.fld{position:relative;margin-top:6px}
+input{background:rgba(244,242,255,.06);border:2px solid var(--sun);border-radius:16px;padding:14px 50px 14px 18px;animation:call 1.8s ease-in-out infinite}
+input::placeholder{color:var(--mute);opacity:.8}
+input:focus{border-color:var(--sun);animation:none;box-shadow:0 0 0 4px rgba(255,209,102,.2)}
+@keyframes call{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.55)}60%{box-shadow:0 0 0 12px rgba(255,209,102,0)}}
+.fld:before{content:"✎";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--sun);font-size:22px;pointer-events:none}
+.fld.ok input{border-color:var(--mint);animation:none;box-shadow:none}.fld.ok:before{content:"✓";color:var(--mint);font-weight:700}
+.hint{font-size:14px;color:var(--sun);margin-top:10px;min-height:24px}.hint.ok{color:var(--mint)}
+.btn.rdy{animation:rdy 1.4s ease-in-out infinite}@keyframes rdy{50%{transform:scale(1.06);box-shadow:0 0 28px rgba(255,209,102,.5)}}
 .btn{background:var(--sun);color:var(--ink);border:0;border-radius:999px;font:700 18px "IBM Plex Sans Arabic";padding:12px 32px;cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:#fff}.btn:active{transform:scale(.95)}.btn:disabled{opacity:.3;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--paper);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--sun)}
@@ -110,7 +118,8 @@ input:focus{border-color:var(--sun)}
 <p class="lead">كل إجابة بتبني جزء من الموقع اللي قدامك، من الصفر لحد ما يشتغل. 30 سؤال ومعاك 30 دقيقة.</p>
 <div class="facts"><span><b>30</b> سؤال</span><span><b>30</b> دقيقة</span><span>محاولة واحدة</span></div>
 <label for="nm" class="qn">اسمك الكامل</label>
-<input id="nm" autocomplete="name" maxlength="60">
+<div class="fld" id="fl"><input id="nm" autocomplete="name" maxlength="60" placeholder="اكتب اسمك هنا..."></div>
+<div class="hint" id="ht">اكتب اسمك الأول عشان زر البدء يشتغل</div>
 <div style="margin-top:28px"><button class="btn" id="go" disabled>ابدأ البناء</button></div>
 </div></div>
 <div class="screen" id="s1">
@@ -197,7 +206,9 @@ let i=0,A=Array(N).fill(null),seen=new Set(),left=D,tmr,name="",sure=false,done=
 const show=n=>document.querySelectorAll(".screen").forEach((s,k)=>s.classList.toggle("on",k===n));
 const sb=()=>{const h=PG.scrollHeight;$("sbt").style.height=PG.clientHeight/h*100+"%";$("sbt").style.top=PG.scrollTop/h*100+"%"};
 PG.addEventListener("scroll",sb);addEventListener("resize",sb);addEventListener("load",sb);
-$("nm").oninput=e=>$("go").disabled=e.target.value.trim().length<3;
+$("nm").oninput=e=>{const ok=e.target.value.trim().length>=3;$("go").disabled=!ok;$("go").classList.toggle("rdy",ok);$("fl").classList.toggle("ok",ok);$("ht").classList.toggle("ok",ok);$("ht").textContent=ok?"تمام، اضغط ابدأ البناء":"اكتب اسمك الأول عشان زر البدء يشتغل"};
+$("nm").onkeydown=e=>{if(e.key=="Enter"&&!$("go").disabled)$("go").click()};
+setTimeout(()=>$("nm").focus(),400);
 $("go").onclick=()=>{name=$("nm").value.trim();show(1);render();tick();tmr=setInterval(tick,1000)};
 function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tm").classList.toggle("low",left<=300);if(left--<=0)submit()}
 function loading(){const l=$("ld");l.classList.remove("run");void l.offsetWidth;l.classList.add("run");$("fav").classList.add("busy");$("tt").textContent="جاري التحميل...";
