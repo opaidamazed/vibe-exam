@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار المحاضرة الأولى: Vibe Coding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--h:262;--ink:#100e26;--paper:#f3f0ff;--mute:#9c97c9;--mint:#3df2c0;--peach:#ffb58a;--line:rgba(243,240,255,.14);--a:hsl(var(--h) 90% 68%)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font:500 17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px);transition:all 1.4s cubic-bezier(.2,.8,.2,1)}
+.aura i:nth-child(1){width:var(--s1,38vmax);height:var(--s1,38vmax);background:hsl(var(--h) 90% 60%/.55);top:-12vmax;left:-10vmax}
+.aura i:nth-child(2){width:var(--s2,26vmax);height:var(--s2,26vmax);background:hsl(calc(var(--h) + 70) 95% 62%/.35);bottom:-10vmax;right:-6vmax}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex}
+h1{font:400 clamp(44px,11vw,84px)/1.05 Lalezar,sans-serif;letter-spacing:0}
+.lead{color:var(--mute);max-width:46ch;margin:14px 0 28px}
+.stack{margin:auto 0}
+input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--paper);font:inherit;font-size:22px;padding:10px 2px;outline:0;transition:border-color .2s}
+input:focus{border-color:var(--a)}
+.btn{background:var(--paper);color:var(--ink);border:0;border-radius:999px;font:600 18px "IBM Plex Sans Arabic";padding:13px 34px;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:var(--a)}.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--paper);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--a);background:transparent}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.facts{display:flex;gap:22px;color:var(--mute);font-size:15px;margin-bottom:26px}
+.facts b{color:var(--paper);font-weight:600}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.timer{font:400 30px Lalezar;font-variant-numeric:tabular-nums;direction:ltr;transition:color .3s}
+.timer.low{color:var(--peach)}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:14px 0 6px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--mint));transition:width .5s}
+.qn{color:var(--mute);font-size:15px}
+.q{margin:auto 0;padding:26px 0}
+.q h2{font-weight:600;font-size:clamp(22px,4.6vw,31px);line-height:1.6;margin-bottom:26px}
+.q.in{animation:sw .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sw{from{opacity:0;transform:translateX(-22px)}}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:14px;align-items:center;text-align:right;background:rgba(243,240,255,.05);border:1.5px solid var(--line);border-radius:16px;color:var(--paper);font:inherit;padding:14px 16px;cursor:pointer;transition:all .18s}
+.opt:hover{border-color:var(--a);transform:translateX(-4px)}
+.opt em{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px;border:1.5px solid var(--line);transition:all .18s}
+.opt.sel{background:hsl(var(--h) 90% 68%/.16);border-color:var(--a)}
+.opt.sel em{background:var(--a);border-color:var(--a);color:var(--ink)}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{justify-content:center;font-size:22px;padding:24px}
+.nav{display:flex;justify-content:space-between;gap:12px}
+.map{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:22px 0 4px;direction:rtl}
+.map button{aspect-ratio:1;border-radius:5px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mute);font:500 11px "IBM Plex Sans Arabic";padding:0}
+.map button.d{background:hsl(var(--h) 90% 68%/.35);border-color:transparent;color:var(--paper)}
+.map button.c{outline:2px solid var(--paper)}
+.warn{color:var(--peach);font-size:15px;min-height:26px;text-align:center;margin-bottom:8px}
+.res{text-align:center;margin:auto 0}
+.ring{width:min(62vw,250px);aspect-ratio:1;margin:0 auto 18px;position:relative}
+.ring svg{width:100%;transform:rotate(90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}.ring .pr{stroke:var(--a);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(52px,16vw,74px) Lalezar}
+.res h2{font:400 clamp(30px,8vw,46px)/1.2 Lalezar;margin-bottom:8px}
+.res p{color:var(--mute);max-width:42ch;margin:0 auto}
+.err{color:var(--peach)}
+@media(max-width:520px){.map{grid-template-columns:repeat(10,1fr)}.btn{padding:12px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+<main>
+<section class="screen on" id="s0"><div class="stack">
+<h1>Vibe Coding<br>اختبار المحاضرة الأولى</h1>
+<p class="lead">30 سؤالًا عن تنظيم ملفات الموقع، الاستضافة، وأدوات العمل. اقرأ كل سؤال بتركيز، وتقدر ترجع لأي سؤال قبل التسليم.</p>
+<div class="facts"><span><b>30</b> سؤال</span><span><b>30</b> دقيقة</span><span>محاولة واحدة</span></div>
+<label for="nm" class="qn">اسمك الكامل</label>
+<input id="nm" autocomplete="name" maxlength="60">
+<div style="margin-top:30px"><button class="btn" id="go" disabled>ابدأ الاختبار</button></div>
+</div></section>
+
+<section class="screen" id="s1">
+<div class="top"><span class="qn" id="qn"></span><span class="timer" id="tm">30:00</span></div>
+<div class="bar"><b id="pb"></b></div>
+<div class="q" id="q"></div>
+<div class="warn" id="wn" role="status"></div>
+<div class="nav"><button class="btn ghost" id="pv">السابق</button><button class="btn" id="nx">التالي</button></div>
+<div class="map" id="mp"></div>
+</section>
+
+<section class="screen" id="s2"><div class="res" id="rs"><p>جاري التصحيح...</p></div></section>
+</main>
+<script>
+const WORKER_URL="https://YOUR-WORKER.workers.dev";
+const D=900*2;
+const Q=[
+["m","ما الشكلان الأساسيان اللذان يمكن تنظيم ملفات الموقع بهما وفقًا للمحاضرة؟","ملف صور وملف فيديو","عدة ملفات، أو ملف رئيسي واحد يجمع الأكواد","ملف قاعدة بيانات وملف صوت","ملف مضغوط فقط"],
+["m","في حالة تقسيم الموقع إلى عدة ملفات، ما وظيفة ملف index؟","تشغيل الصور فقط","استدعاء الملفات وتجميعها","تخزين كلمات المرور","استضافة الموقع"],
+["m","أي امتداد من الآتي ذُكر كمثال لملف تنسيق CSS؟",".css",".mp3",".pdf",".exe"],
+["m","ما المقصود بالطريقة المحلية لتجميع ملفات الموقع؟","رفع الملفات إلى منصة عامة","جمع الملفات في مجلد واحد منظم ليعمل الموقع على جهازك","إرسال الملفات بالبريد الإلكتروني","ربط الموقع بوسائل التواصل"],
+["m","متى نستخدم الاستضافة البرمجية وفقًا للمحاضرة؟","عندما نريد أن يكون الموقع متاحًا للآخرين عبر رابط","عندما نريد تشغيل الموقع على جهازنا فقط","عندما نريد حذف ملفات الموقع","عندما نريد تغيير اسم ملف CSS"],
+["m","ما اسم المنصة التي وصفناها بأنها توفر استضافة مجانية وميزات احترافية؟","Firebase","Claude","GitHub","ChatGPT"],
+["m","أي منصة سنستخدمها للميزات المتقدمة مثل تسجيل الدخول وتخزين البيانات النصية؟","Cloudflare","Firebase","GitHub","ChatGPT"],
+["m","ما الاستخدام الذي ذُكر لـ Cloudflare في المحاضرة؟","كتابة أكواد HTML بدلًا من المطور","تخزين الأسرار والبيانات السرية","إنشاء مستودعات GitHub","اقتراح أفكار إبداعية للموقع"],
+["m","ما الدور الأساسي الذي سيؤديه Claude في المحاضرة؟","سيكون أداة الذكاء الاصطناعي الأساسية المستخدمة في البرمجة","سيكون منصة تخزين البيانات النصية","سيكون اسمًا للموقع","سيكون لغة من لغات الويب"],
+["m","ما الدور الذي يؤديه ChatGPT في طريقة العمل الموضحة؟","استضافة ملفات الموقع","تقديم الأفكار الإبداعية والوصف، وطرح أسئلة لفهم المطلوب","تخزين البيانات السرية","تجميع ملفات CSS وJavaScript تلقائيًا"],
+["m","ماذا يُسمّى المشروع داخل GitHub؟","Website","Repository","MCP Server","Index"],
+["m","ما أشهر ثلاث لغات ذُكرت لاستخدامها في المواقع؟","HTML وJavaScript وCSS","Python وJava وC++","SQL وPHP وRuby","Swift وKotlin وDart"],
+["m","ما التقنية التي ذُكرت لربط Claude بـ GitHub؟","Firebase","MCP Server","CSS","Repository"],
+["m","ما الدور الذي يؤديه MCP Server في الشرح؟","يعمل كطريق اتصال بين Claude وGitHub، ويساعد Claude على قراءة ملفات المشروع وتعديلها","يحوّل الموقع إلى صورة","يستضيف الموقع بدلًا من GitHub","يستبدل لغات البرمجة الثلاث"],
+["t","يمكن بناء الموقع في عدة ملفات منفصلة، مثل ملفات CSS وJavaScript، مع وجود ملف index."],
+["t","الشكل الثاني لتنظيم الموقع يعتمد على ملف رئيسي واحد يجمع أكواد اللغات المستخدمة."],
+["t","الطريقة المحلية تعني رفع ملفات الموقع إلى مكان عام والحصول على رابط يراه الجميع."],
+["t","الاستضافة البرمجية تُستخدم عندما نريد رفع أكواد الموقع إلى مكان يمكن الوصول إليه من خلال رابط."],
+["t","Firebase ذُكرت في المحاضرة باعتبارها أداة لتقديم أفكار إبداعية ووصف الموقع."],
+["t","ChatGPT يساعد في اقتراح الأفكار وطرح الأسئلة لتوضيح ما يريده المستخدم قبل إعطاء الوصف إلى Claude."],
+["t","اسم الموقع باللغة الإنجليزية هو Website، واسم المشروع داخل GitHub هو Repository."],
+["t","ذُكر في المحاضرة أن HTML وJavaScript وCSS هي اللغات الوحيدة الموجودة لتطوير المواقع."],
+["t","يستطيع Claude، من خلال الربط الموضح باستخدام MCP Server، قراءة ملفات المشروع والتعديل عليها مباشرة."],
+["t","GitHub وFirebase وCloudflare وClaude وChatGPT هي الأدوات والتقنيات التي سنركز عليها في المحاضرة."],
+["m","أي مجموعة مما يلي تضم مجالات برمجية ذُكرت في المحاضرة؟","تطوير مواقع الويب، وإنشاء التطبيقات، وتطوير الألعاب","التصوير الفوتوغرافي، والرسم، والموسيقى","الطب، والهندسة المدنية، والزراعة","التجارة، والتسويق، والمحاسبة"],
+["m","أي مجال من المجالات التالية ذُكر ضمن مجالات البرمجيات؟","الأمن السيبراني وأنظمة الحماية","تصميم الأزياء","الطهي","السياحة"],
+["t","هل المجالات التي ذُكرت في المحاضرة هي كل مجالات البرمجيات الموجودة؟"],
+["m","ما المقصود بمستودع Repository في سياق GitHub؟","اسم المشروع داخل GitHub","لغة برمجة","أداة لتخزين الأسرار","اسم الموقع الإلكتروني"],
+["t","الطريقة المحلية والطريقة العامة (الاستضافة البرمجية) هما طريقتان لتجميع ملفات الموقع وإتاحته."],
+["m","لماذا نستخدم ChatGPT قبل إعطاء المهمة إلى Claude وفقًا لطريقة العمل التي شرحتها؟","للحصول على أفكار إبداعية ووصف أوضح للمطلوب، مع طرح أسئلة لفهم الفكرة","لرفع ملفات الموقع إلى الاستضافة","لتخزين بيانات تسجيل الدخول","لإنشاء مستودع GitHub تلقائيًا"]
+];
+const N=Q.length,$=id=>document.getElementById(id),L=["أ","ب","ج","د"];
+let i=0,A=Array(N).fill(null),left=D,tmr,name="",sure=false,done=false;
+const show=n=>document.querySelectorAll(".screen").forEach((s,k)=>s.classList.toggle("on",k===n));
+const aura=()=>{const p=A.filter(a=>a!==null).length/N;const r=document.documentElement.style;r.setProperty("--h",262-p*100);r.setProperty("--s1",(38+p*22)+"vmax");r.setProperty("--s2",(26+p*20)+"vmax")};
+$("nm").oninput=e=>$("go").disabled=e.target.value.trim().length<3;
+$("go").onclick=()=>{name=$("nm").value.trim();show(1);render();tick();tmr=setInterval(tick,1000)};
+function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tm").classList.toggle("low",left<=300);if(left--<=0)submit()}
+function render(){
+ const q=Q[i],box=$("q");sure=false;$("wn").textContent="";
+ const opts=q[0]=="t"?[[1,"صح"],[0,"خطأ"]]:q.slice(2).map((t,k)=>[k,t]);
+ box.className="q";void box.offsetWidth;box.className="q in";
+ box.innerHTML="";const h=document.createElement("h2");h.textContent=q[1];box.append(h);
+ const g=document.createElement("div");g.className="opts"+(q[0]=="t"?" tf":"");
+ opts.forEach(([v,t],k)=>{const b=document.createElement("button");b.className="opt"+(A[i]===v?" sel":"");
+  b.innerHTML=(q[0]=="t"?"":"<em>"+L[k]+"</em>")+"<span></span>";b.lastChild.textContent=t;
+  b.onclick=()=>{A[i]=v;render0()};g.append(b)});
+ box.append(g);
+ $("qn").textContent="السؤال "+(i+1)+" من "+N;
+ $("pv").style.visibility=i?"visible":"hidden";
+ $("nx").textContent=i==N-1?"تسليم الاختبار":"التالي";
+ $("pb").style.width=((i+1)/N*100)+"%";
+ const mp=$("mp");mp.innerHTML="";
+ Q.forEach((_,k)=>{const b=document.createElement("button");b.textContent=k+1;b.className=(A[k]!==null?"d ":"")+(k==i?"c":"");b.onclick=()=>{i=k;render()};mp.append(b)});
+ aura();
+}
+function render0(){const y=window.scrollY;render();window.scrollTo(0,y)}
+$("pv").onclick=()=>{i--;render()};
+$("nx").onclick=()=>{
+ if(i<N-1){i++;render();return}
+ const miss=A.filter(a=>a===null).length;
+ if(miss&&!sure){sure=true;$("wn").textContent="باقي "+miss+" سؤال بلا إجابة. اضغط تسليم مرة أخرى للتأكيد، أو ارجع إليها من الخريطة.";return}
+ submit()};
+async function submit(){
+ if(done)return;done=true;clearInterval(tmr);show(2);
+ try{
+  const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,answers:A,used:D-Math.max(left,0)})});
+  if(!r.ok)throw 0;result(await r.json());
+ }catch(e){done=false;$("rs").innerHTML='<h2 class="err">تعذّر التسليم</h2><p>تأكد من اتصالك بالإنترنت ثم أعد المحاولة. إجاباتك محفوظة في الصفحة.</p><br><button class="btn" id="rt">إعادة التسليم</button>';$("rt").onclick=submit}
+}
+function result({score,total,pct,grade,msg}){
+ $("rs").innerHTML='<div class="ring"><svg viewBox="0 0 110 110"><circle class="tr" cx="55" cy="55" r="50"/><circle class="pr" id="pr" cx="55" cy="55" r="50"/></svg><div class="n" id="sc">0</div></div><h2></h2><p></p>';
+ $("rs").querySelector("h2").textContent=grade;$("rs").querySelector("p").textContent=msg+" ("+score+" من "+total+")";
+ document.documentElement.style.setProperty("--h",160+(1-pct/100)*100);
+ requestAnimationFrame(()=>{$("pr").style.strokeDashoffset=314*(1-pct/100)});
+ let c=0;const t=setInterval(()=>{c+=Math.max(1,Math.round(pct/40));if(c>=pct){c=pct;clearInterval(t)}$("sc").textContent=c+"%"},35);
+}
+</script>
+</body>
+</html>
