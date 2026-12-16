@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصتي | Vibe Coding</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.lec{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s,border-color .2s}
+.lec:hover{transform:translateY(-4px);border-color:var(--sun)}.lec.soon{opacity:.45;cursor:default}.lec.soon:hover{transform:none;border-color:var(--line)}
+.num{font:400 44px/1 Lalezar;color:var(--sun)}
+.lec h3{font-size:20px}.lec p{color:var(--mute);font-size:15px;flex:1}
+.st{font-size:14px;font-weight:700}.st.ok{color:var(--mint)}.st.go{color:var(--sun)}.st.no{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 30px;max-width:420px}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .8s}
+ul{margin:10px 0 0;padding-inline-start:22px}li{margin:6px 0}
+.back{color:var(--mute);font-size:15px;display:inline-block;margin-bottom:18px}
+.sec{margin-top:18px}.sec h3{font-size:20px;margin-bottom:4px}.muted{color:var(--mute);font-size:15px}
+.files a{display:block;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;margin-top:8px}.files a:hover{border-color:var(--sun)}
+.res{font:400 30px Lalezar;color:var(--mint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="brand" href="#">Vibe<span class="grad">Coding</span></a><span><span id="who" class="muted"></span> <button class="btn ghost sm" id="out">خروج</button></span></div>
+<div id="v"></div>
+</div>
+<script src="data/config.js"></script>
+<script src="data/lectures.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let S=null,R={};
+try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
+if(!S)location.replace("index.html");
+$("who").textContent=S.name;
+$("out").onclick=()=>{localStorage.removeItem("vc");location.href="index.html"};
+function list(){
+ const v=$("v");v.innerHTML="";
+ const total=LECTURES.filter(l=>l.exam).length,done=LECTURES.filter(l=>R[l.id]).length;
+ v.append(h("h1","","أهلاً "+S.name),h("p","lead","محاضراتك واختباراتك في مكان واحد. أنجزت "+done+" من "+total+"."));
+ const bar=h("div","bar"),b=h("b");b.style.width=(total?done/total*100:0)+"%";bar.append(b);v.append(bar);
+ const g=h("div","grid");
+ LECTURES.forEach(l=>{const c=h("div","box lec"+(l.soon?" soon":""));c.append(h("span","num",String(l.id).padStart(2,"0")),h("h3","",l.title),h("p","",l.desc));
+  const r=R[l.id];c.append(h("span","st "+(l.soon?"no":r?"ok":"go"),l.soon?"قريبًا":r?"تم · نتيجتك "+r.pct+"%":"متاحة"));
+  if(!l.soon)c.onclick=()=>location.hash=l.id;g.append(c)});
+ v.append(g);
+}
+function lecture(id){
+ const l=LECTURES.find(x=>x.id==id);if(!l||l.soon)return list();
+ const v=$("v");v.innerHTML="";const a=h("a","back","← كل المحاضرات");a.href="#";
+ v.append(a,h("span","chip","المحاضرة "+l.id),h("h1","",l.title),h("p","lead",l.desc));
+ const t=h("div","box sec");t.append(h("h3","","هنتكلم عن"));const ul=h("ul");l.topics.forEach(x=>ul.append(h("li","",x)));t.append(ul);v.append(t);
+ const f=h("div","box sec files");f.append(h("h3","","الملفات"));
+ if(l.files&&l.files.length)l.files.forEach(x=>{const k=h("a","",x.name);k.href=x.url;k.target="_blank";k.rel="noopener";f.append(k)});else f.append(h("p","muted","ملفات المحاضرة هتتضاف هنا قريبًا."));
+ v.append(f);
+ const e=h("div","box sec");e.append(h("h3","","اختبار المحاضرة"));const r=R[l.id];
+ if(r){e.append(h("div","res",r.score+" من "+r.total+" ("+r.pct+"%) · "+r.grade),h("p","muted",r.msg||""),h("p","muted","تم تسليم الاختبار. المحاولة واحدة فقط."))}
+ else{e.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam.html?l="+l.id;b.style.marginTop="14px";e.append(b)}
+ v.append(e);
+}
+function route(){const x=location.hash.slice(1);window.scrollTo(0,0);x?lecture(x):list()}
+addEventListener("hashchange",route);
+(async()=>{
+ try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
+  if(r.status==401){localStorage.removeItem("vc");location.replace("index.html");return}
+  const j=await r.json();R=j.results||{};S.name=j.name;$("who").textContent=j.name}catch(e){}
+ route();
+})();
+</script>
+</body>
+</html>
