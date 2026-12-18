@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة المدرب | Vibe Coding</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+input{letter-spacing:0;text-align:right;font-size:18px;animation:none;border-color:var(--line);padding:12px 16px}
+input:focus{border-color:var(--sun)}
+input.l{direction:ltr;text-align:left}
+.login{max-width:440px;margin:12vh auto 0}
+.login h1{font-size:46px;margin-bottom:4px}.login p{color:var(--mute);margin-bottom:12px}
+.login .fld{margin:10px 0}.login .btn{width:100%;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stats .box{padding:14px 18px}.stats b{display:block;font:400 40px/1.1 Lalezar}.stats span{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;font:600 16px "IBM Plex Sans Arabic";padding:6px 22px;cursor:pointer}
+.tabs button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar input,.bar select{flex:1;min-width:180px}
+select{background:rgba(244,242,255,.06);border:1.5px solid var(--line);border-radius:14px;color:var(--paper);font:inherit;padding:10px 14px}
+select option{background:var(--ink)}
+.newc{display:none;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--mint);border-radius:16px;padding:10px 16px;margin-bottom:14px;background:rgba(6,214,160,.08)}
+.newc.on{display:flex}.newc b{font:700 26px monospace;letter-spacing:.14em;color:var(--sun);direction:ltr}
+.w{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:right;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td small{display:block;color:var(--mute);font-size:13px}
+.code{font:700 17px monospace;letter-spacing:.1em;direction:ltr;text-align:right;color:var(--sun);cursor:pointer}
+.pill{display:inline-block;border-radius:99px;padding:1px 12px;font-size:13px;font-weight:700}
+.pill.on{background:rgba(6,214,160,.18);color:var(--mint)}.pill.off{background:rgba(255,107,107,.18);color:var(--coral)}
+.sm{background:transparent;color:var(--paper);border:1.5px solid var(--line);border-radius:99px;font:500 14px "IBM Plex Sans Arabic";padding:2px 14px;cursor:pointer}.sm:hover{border-color:var(--sun)}
+.empty{color:var(--mute);text-align:center;padding:36px 0}
+.err{color:var(--coral);font-size:15px;min-height:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<form class="box login" id="lg">
+<h1>لوحة <span class="grad">المدرب</span></h1>
+<p>دخول عبيدة بس.</p>
+<div class="fld"><input class="l" id="em" type="email" placeholder="الإيميل" autocomplete="username" required></div>
+<div class="fld"><input class="l" id="pw" type="password" placeholder="الباسورد" autocomplete="current-password" required></div>
+<div class="err" id="er" role="alert"></div>
+<button class="btn" id="go">دخول</button>
+</form>
+
+<div id="ds" hidden>
+<div class="top"><h1>نتائج <span class="grad">المتدربين</span></h1><div><button class="sm" id="rf">تحديث</button> <button class="sm" id="out">خروج</button></div></div>
+<div class="stats">
+<div class="box"><b id="s1">0</b><span>متدرب</span></div>
+<div class="box"><b id="s2">0</b><span>تسليم</span></div>
+<div class="box"><b id="s3">0%</b><span>المتوسط</span></div>
+<div class="box"><b id="s4">0%</b><span>أعلى نتيجة</span></div>
+</div>
+<div class="tabs"><button class="on" data-t="t">المتدربون</button><button data-t="r">النتائج</button></div>
+
+<section id="pt">
+<div class="bar"><input id="nn" placeholder="اسم المتدرب الجديد" maxlength="60"><button class="btn sm" id="mk">إنشاء كود</button></div>
+<div class="newc" id="nc"><span id="ncn"></span><b id="ncc"></b><button class="sm" id="ncp">نسخ الكود</button></div>
+<div class="w"><table><thead><tr><th>المتدرب</th><th>الكود</th><th>التسليمات</th><th>المتوسط</th><th>الحالة</th><th></th></tr></thead><tbody id="ct"></tbody></table></div>
+</section>
+
+<section id="pr" hidden>
+<div class="bar"><input id="se" placeholder="ابحث باسم المتدرب"><select id="lf"><option value="">كل المحاضرات</option></select><button class="sm" id="cv">تصدير CSV</button></div>
+<div class="w"><table><thead><tr><th>المتدرب</th><th>المحاضرة</th><th>الدرجة</th><th>التقييم</th><th>الوقت</th><th>الأسئلة الغلط</th></tr></thead><tbody id="rt"></tbody></table></div>
+</section>
+</div>
+</div>
+<script src="data/config.js"></script>
+<script src="data/lectures.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const td=(r,c)=>{const d=h("td");if(c instanceof Node)d.append(c);else d.textContent=c;r.append(d);return d};
+let C=null,D={codes:[],results:[]},tmr;
+try{C=JSON.parse(sessionStorage.getItem("va")||"null")}catch(e){}
+const fmt=t=>new Date(t).toLocaleString("ar-EG",{timeZone:"Africa/Cairo",dateStyle:"medium",timeStyle:"short"});
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=h("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}};
+async function api(path,body){
+ const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,e:C.e,p:C.p})});
+ return{s:r.status,j:await r.json().catch(()=>({}))};
+}
+function logout(msg){sessionStorage.removeItem("va");C=null;clearInterval(tmr);$("ds").hidden=true;$("lg").hidden=false;$("er").textContent=msg||"";$("go").disabled=false}
+async function load(){
+ try{const {s,j}=await api("/api/data");
+  if(s==401)return logout("الإيميل أو الباسورد غير صحيح");
+  if(s==429)return logout("محاولات كتير، حاول بعد 15 دقيقة");
+  if(s!=200)throw 0;
+  D=j;sessionStorage.setItem("va",JSON.stringify(C));$("lg").hidden=true;$("ds").hidden=false;draw();
+ }catch(e){if($("ds").hidden)logout("تعذّر الاتصال بالسيرفر")}
+}
+function draw(){
+ const R=D.results,avg=R.length?Math.round(R.reduce((a,r)=>a+r.pct,0)/R.length):0;
+ $("s1").textContent=D.codes.length;$("s2").textContent=R.length;$("s3").textContent=avg+"%";$("s4").textContent=(R.length?Math.max(...R.map(r=>r.pct)):0)+"%";
+ const exams=LECTURES.filter(l=>l.exam).length,ct=$("ct");ct.innerHTML="";
+ if(!D.codes.length){const r=h("tr"),d=td(r,"لسه مفيش متدربين. أنشئ أول كود من فوق.");d.colSpan=6;d.className="empty";ct.append(r)}
+ D.codes.forEach(c=>{
+  const mine=R.filter(r=>r.code===c.code),a=mine.length?Math.round(mine.reduce((s,r)=>s+r.pct,0)/mine.length):null,r=h("tr");
+  const n=h("div");n.append(h("b","",c.name),h("small","",fmt(c.t)));td(r,n);
+  const cd=td(r,c.code);cd.className="code";cd.title="اضغط للنسخ";cd.onclick=()=>copy(c.code);
+  td(r,mine.length+" من "+exams);td(r,a===null?"-":a+"%");
+  const st=h("span","pill "+(c.active?"on":"off"),c.active?"نشط":"موقوف");td(r,st);
+  const b=h("button","sm",c.active?"إيقاف":"تفعيل");b.onclick=async()=>{b.disabled=true;await api("/api/revoke",{code:c.code,active:!c.active});load()};td(r,b);
+  ct.append(r)});
+ const lf=$("lf"),cur=lf.value;lf.innerHTML='<option value="">كل المحاضرات</option>';
+ LECTURES.filter(l=>l.exam).forEach(l=>{const o=h("option","","المحاضرة "+l.id+": "+l.title);o.value=l.id;lf.append(o)});lf.value=cur;
+ drawR();
+}
+function filtered(){const q=$("se").value.trim().toLowerCase(),l=$("lf").value;return D.results.filter(r=>r.name.toLowerCase().includes(q)&&(!l||String(r.lec)===l))}
+function drawR(){
+ const rt=$("rt");rt.innerHTML="";const L=filtered();
+ if(!L.length){const r=h("tr"),d=td(r,"لا توجد نتائج.");d.colSpan=6;d.className="empty";rt.append(r);return}
+ L.forEach(x=>{const r=h("tr"),n=h("div");n.append(h("b","",x.name),h("small","",fmt(x.t)));td(r,n);
+  td(r,"المحاضرة "+x.lec);td(r,x.score+"/"+x.total+" ("+x.pct+"%)");td(r,x.grade);td(r,Math.floor(x.used/60)+"د "+x.used%60+"ث");
+  td(r,x.wrong&&x.wrong.length?x.wrong.join("، "):"لا يوجد");rt.append(r)});
+}
+$("lg").onsubmit=async e=>{e.preventDefault();$("go").disabled=true;$("er").textContent="";C={e:$("em").value.trim(),p:$("pw").value};$("pw").value="";await load();$("go").disabled=false;
+ if(C){clearInterval(tmr);tmr=setInterval(load,30000)}};
+$("out").onclick=()=>logout();
+$("rf").onclick=load;
+$("mk").onclick=async()=>{const n=$("nn").value.trim();if(!n)return $("nn").focus();$("mk").disabled=true;
+ const {s,j}=await api("/api/code",{name:n});$("mk").disabled=false;if(s!=200)return logout("انتهت الجلسة");
+ $("nn").value="";$("ncn").textContent=n;$("ncc").textContent=j.code;$("nc").classList.add("on");copy(j.code);load()};
+$("ncp").onclick=()=>copy($("ncc").textContent);
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));$("pt").hidden=b.dataset.t!="t";$("pr").hidden=b.dataset.t!="r"});
+$("se").oninput=drawR;$("lf").onchange=drawR;
+$("cv").onclick=()=>{
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=filtered().map(r=>[q(r.name),r.lec,r.score,r.total,r.pct,q(r.grade),r.used,q((r.wrong||[]).join(" ")),new Date(r.t).toISOString()].join(","));
+ const a=h("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+"الاسم,المحاضرة,الدرجة,من,النسبة,التقييم,الوقت (ثانية),الأسئلة الغلط,التاريخ\n"+rows.join("\n")],{type:"text/csv"}));a.download="results.csv";a.click()};
+if(C){$("lg").hidden=true;load().then(()=>{if(C)tmr=setInterval(load,30000)})}
+</script>
+</body>
+</html>
