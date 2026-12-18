@@ -2,194 +2,66 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الاختبار</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Coding مع عبيدة محي</title>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.app{position:relative;max-width:1160px;margin:0 auto;padding:22px;display:grid;gap:34px;grid-template-columns:1fr 1.12fr;align-items:center;min-height:100vh}
-.pane{min-height:580px;display:flex;flex-direction:column}
-.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
-.facts{display:flex;gap:20px;color:var(--mute);font-size:15px;margin:6px 0 28px}.facts b{color:var(--paper)}
-.btn.rdy{animation:rdy 1.4s ease-in-out infinite}@keyframes rdy{50%{transform:scale(1.06);box-shadow:0 0 28px rgba(255,209,102,.5)}}
-.qn{color:var(--mute);font-size:15px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.timer{font:400 28px Lalezar;direction:ltr;font-variant-numeric:tabular-nums;border:1.5px solid var(--line);border-radius:99px;padding:0 16px}.timer.low{color:var(--coral);border-color:var(--coral)}
-.pb{height:3px;background:var(--line);border-radius:3px;margin:12px 0 0;overflow:hidden}.pb b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .5s}
-.chat{margin:auto 0;padding:20px 0}
-.row{display:flex;gap:12px;align-items:flex-start}
-.av{flex:none;width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--mint),var(--sky),var(--vio),var(--coral));display:grid;place-items:center;color:var(--ink);font-size:18px}
-.bub{background:rgba(244,242,255,.08);border:1px solid var(--line);border-radius:6px 22px 22px 22px;padding:16px 20px;font-weight:600;font-size:clamp(19px,3.6vw,25px);line-height:1.65;min-height:58px}
-.dots{display:inline-flex;gap:5px;padding:9px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes b{50%{transform:translateY(-6px);background:var(--sun)}}
-.opts{display:grid;gap:10px;margin:16px 50px 0 0}.tf{grid-template-columns:1fr 1fr}
-.opt{display:flex;gap:12px;align-items:center;text-align:right;background:rgba(244,242,255,.03);border:1.5px solid var(--line);border-radius:16px;color:var(--paper);font:inherit;padding:12px 14px;cursor:pointer;opacity:0;transform:translateY(8px);animation:up .35s forwards;transition:border-color .15s,background .15s}
-@keyframes up{to{opacity:1;transform:none}}
-.opt:hover{border-color:var(--sun)}
-.opt em{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:14px;border:1.5px solid var(--line)}
-.tf .opt{justify-content:center;font-size:22px;padding:22px}
-.opt.sel{background:linear-gradient(120deg,var(--sun),var(--coral));border-color:transparent;color:var(--ink);font-weight:700}.opt.sel em{border-color:var(--ink)}
-.warn{color:var(--coral);font-size:15px;min-height:26px;margin:8px 0}
-.nv2{display:flex;justify-content:space-between}
-.map{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
-.map button{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0}
-.map .d{background:var(--mint);border-color:var(--mint)}.map .c{outline:2px solid var(--paper);outline-offset:2px}
-.res{text-align:center;margin:auto 0}
-.ring{width:min(56vw,230px);aspect-ratio:1;margin:0 auto 16px;position:relative}
-.ring svg{width:100%;transform:rotate(90deg)}.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
-.ring .tr{stroke:var(--line)}.ring .pr{stroke:var(--sun);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
-.ring .n{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(50px,14vw,70px) Lalezar}
-.res h2{font-size:clamp(30px,7vw,44px);margin-bottom:6px}.res p{color:var(--mute);max-width:40ch;margin:0 auto 22px}
-.err{color:var(--coral)}
-.win{border-radius:14px;overflow:hidden;background:#1b1f36;border:1px solid var(--line);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
-.chrome{direction:ltr;font:500 13px system-ui,"IBM Plex Sans Arabic",sans-serif}
-.tabs{display:flex;align-items:flex-end;gap:12px;padding:9px 12px 0;background:#141830}
-.tl{display:flex;gap:7px;padding-bottom:12px}.tl i{width:11px;height:11px;border-radius:50%}.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
-.tab{display:flex;align-items:center;gap:8px;background:#1b1f36;border-radius:10px 10px 0 0;padding:8px 12px;min-width:150px;max-width:240px;color:#d9d7f5}
-.tab .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:right}.tab .x{color:var(--mute)}
-.fav{width:16px;height:16px;display:grid;place-items:center;font-size:12px}
-.fav.busy{font-size:0}.fav.busy:before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--mute);border-top-color:var(--sky);animation:sp .7s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.plus{color:var(--mute);padding-bottom:8px;font-size:18px}
-.tool{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b1f36;color:var(--mute)}
-.tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.addr{flex:1;display:flex;align-items:center;gap:8px;background:#0f1226;border-radius:99px;padding:5px 14px;color:#c9c7ec}.addr svg{width:13px;height:13px;stroke:var(--mint)}
-.ld{height:2px;background:linear-gradient(90deg,var(--sky),var(--vio));width:0;opacity:0}.ld.run{animation:ld .8s ease-out}
-@keyframes ld{0%{width:0;opacity:1}80%{width:100%;opacity:1}100%{width:100%;opacity:0}}
-.vp{position:relative}
-.pg{position:relative;overflow:hidden;height:clamp(360px,60vh,540px);container-type:inline-size;background:#fffaf3}
-.sb{position:absolute;left:2px;top:2px;bottom:2px;width:6px}.sb b{position:absolute;left:0;width:6px;border-radius:6px;background:rgba(43,29,22,.35);transition:top .3s,height .3s}
-.cap{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
-.el{display:block;opacity:.12;filter:grayscale(1) blur(.5cqw);transition:opacity .6s,filter .6s}
-.el.on{opacity:1;filter:none}.el.pin{animation:pin .6s}
-@keyframes pin{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
-.sec.cur{outline:2px dashed rgba(232,89,12,.55);outline-offset:-5px}
-@media(max-width:900px){.app{grid-template-columns:1fr;gap:16px;padding:14px;align-items:start}.win{order:-1}.pg{height:215px}.pane{min-height:0}.opts{margin-right:0}.cap{margin:8px 0 0}}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:62vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools span{border:1.5px solid var(--line);border-radius:12px;padding:2px 14px;font-size:15px}
+.login h2{margin-bottom:4px}.login p{color:var(--mute);font-size:15px}
+.login .btn{width:100%}
+.steps{margin:60px 0 26px}.steps h2{margin-bottom:18px}
+.steps .box b{font:400 40px Lalezar;color:var(--sun);display:block;line-height:1}.steps .box h3{margin:8px 0 2px;font-size:19px}.steps .box p{color:var(--mute);font-size:15px}
+.about{display:flex;gap:22px;align-items:center;margin:22px 0 40px}
+.av{flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--mint),var(--sky),var(--vio),var(--coral));display:grid;place-items:center;font:400 32px Lalezar;color:var(--ink)}
+.about p{color:var(--mute);font-size:16px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding-bottom:20px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:24px;min-height:0}.about{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
-<div class="app">
-<section class="pane">
-<div class="screen on" id="s0"><div style="margin:auto 0">
-<span class="chip" id="lt"></span>
-<h1>ابنِ <span class="grad">موقعك</span><br>وأنت بتجاوب</h1>
-<p class="lead" id="hi"></p>
-<div class="facts"><span><b id="fq"></b> سؤال</span><span><b id="fm"></b> دقيقة</span><span>محاولة واحدة</span></div>
-<button class="btn rdy" id="go" disabled>ابدأ البناء</button>
-<div class="hint" id="ht" style="margin-top:10px"></div>
-</div></div>
-<div class="screen" id="s1">
-<div class="top"><span class="qn" id="qn"></span><span class="timer" id="tm">00:00</span></div>
-<div class="pb"><b id="pb"></b></div>
-<div class="chat" id="q"></div>
-<div class="warn" id="wn" role="status"></div>
-<div class="nv2"><button class="btn ghost" id="pv">السابق</button><button class="btn" id="nx">التالي</button></div>
-<div class="map" id="mp"></div>
+<div class="wrap">
+<div class="nav"><span class="brand">Vibe<span class="grad">Coding</span></span><a class="chip" id="cont" href="app" hidden style="margin:0"></a></div>
+<section class="hero">
+<div>
+<span class="chip">كورس عملي مع عبيدة محي</span>
+<h1>اتعلّم تبني <span class="grad">مواقع ومنصات</span><br>بالـ Vibe Coding</h1>
+<p class="lead">كورس عملي بتبني فيه مشاريعك بأدوات الذكاء الاصطناعي، من الفكرة لحد موقع شغّال على رابط. كل محاضرة ليها شرح وملفات واختبار بيتبني فيه موقع جديد قدامك.</p>
+<div class="tools"><span>Claude</span><span>GitHub</span><span>Firebase</span><span>Cloudflare</span><span>ChatGPT</span></div>
 </div>
-<div class="screen" id="s2"><div class="res" id="rs"><p>جاري التحميل...</p></div></div>
+<form class="box login" id="f">
+<h2>ادخل المنصة</h2>
+<p>اكتب الكود اللي عبيدة اداهولك</p>
+<div class="fld" id="fl"><input id="cd" placeholder="اكتب الكود هنا" autocomplete="off" autocapitalize="characters" maxlength="12" dir="ltr"></div>
+<div class="hint" id="ht">محتاج الكود عشان تدخل</div>
+<button class="btn" id="go" disabled>دخول</button>
+</form>
 </section>
-<aside aria-hidden="true">
-<div class="win">
-<div class="chrome">
-<div class="tabs"><span class="tl"><i></i><i></i><i></i></span><div class="tab"><span class="fav" id="fav"></span><span class="tt" id="tt"></span><span class="x">×</span></div><span class="plus">+</span></div>
-<div class="tool">
-<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="opacity:.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
-<div class="addr"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="ur"></span></div>
-<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+<section class="steps">
+<h2>إزاي الكورس بيشتغل؟</h2>
+<div class="grid">
+<div class="box"><b>1</b><h3>محاضرة وشرح</h3><p>بتحضر المحاضرة وتلاقي ملخصها وملفاتها على المنصة.</p></div>
+<div class="box"><b>2</b><h3>تطبيق بالـ Vibe Coding</h3><p>بتوصف فكرتك لـ Claude وتشوفها بتتحول لكود شغّال.</p></div>
+<div class="box"><b>3</b><h3>اختبار وبناء</h3><p>بتجاوب أسئلة المحاضرة وموقع كامل بيتبني مع كل إجابة.</p></div>
 </div>
-<div class="ld" id="ld"></div>
-</div>
-<div class="vp"><div class="pg" id="pg"><div class="site" id="site"></div></div><div class="sb"><b id="sbt"></b></div></div>
-</div>
-<div class="cap" id="pc"></div>
-</aside>
+</section>
+<section class="box about">
+<div class="av">ع</div>
+<div><h2>عبيدة محي</h2><p>مطوّر Full-stack ومصمم جرافيك وفيديو إديتور وصانع ألعاب من مصر. بيبني مواقع ومنصات، وبيشرحلك الطريقة اللي بيشتغل بيها بالظبط.</p></div>
+</section>
+<footer>Vibe Coding مع عبيدة محي</footer>
 </div>
 <script src="data/config.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let S=null;try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
-if(!S)location.replace("index.html");
-const ID=new URLSearchParams(location.search).get("l")||"1";
-const sc=document.createElement("script");sc.src="data/lec"+ID+".js";sc.onload=init;sc.onerror=()=>location.replace("app.html");document.head.append(sc);
-async function init(){
- const LEC=window.LEC,Q=LEC.Q,N=Q.length,D=LEC.minutes*60,L=["أ","ب","ج","د"];
- document.title=LEC.title;$("lt").textContent=LEC.title;$("fav").textContent=LEC.fav;$("tt").textContent=LEC.tab;$("ur").textContent=LEC.url;
- $("hi").textContent="أهلاً "+S.name+"، كل إجابة بتبني جزء من الموقع اللي قدامك، من الصفر لحد ما يشتغل.";$("fq").textContent=N;$("fm").textContent=LEC.minutes;
- document.head.insertAdjacentHTML("beforeend","<style>"+LEC.css+"</style>");$("site").innerHTML=LEC.html;
- const EL=[...document.querySelectorAll(".el")],SEC=[...document.querySelectorAll(".sec")],PG=$("pg");
- let i=0,A=Array(N).fill(null),seen=new Set(),left=D,tmr,sure=false,done=false;
- const show=n=>document.querySelectorAll(".screen").forEach((s,k)=>s.classList.toggle("on",k===n));
- const sb=()=>{const h=PG.scrollHeight;$("sbt").style.height=PG.clientHeight/h*100+"%";$("sbt").style.top=PG.scrollTop/h*100+"%"};
- PG.addEventListener("scroll",sb);addEventListener("resize",sb);
- const post=async(p,b)=>{const r=await fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return{s:r.status,j:await r.json().catch(()=>({}))}};
- function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tm").classList.toggle("low",left<=300);if(left--<=0)submit()}
- function loading(){const l=$("ld");l.classList.remove("run");void l.offsetWidth;l.classList.add("run");$("fav").classList.add("busy");$("tt").textContent="جاري التحميل...";
-  setTimeout(()=>{$("fav").classList.remove("busy");$("tt").textContent=LEC.tab},750)}
- function build(pop){
-  const inQ=$("s1").classList.contains("on"),cs=EL[Math.min(i,N-1)].closest(".sec");
-  EL.forEach((e,k)=>{if(A[k]!==null){if(!e.classList.contains("on")){e.classList.add("on","pin");setTimeout(()=>e.classList.remove("pin"),700)}}else e.classList.remove("on")});
-  SEC.forEach(s=>s.classList.toggle("cur",inQ&&s===cs));
-  if(pop)loading();
-  if(inQ&&cs)PG.scrollTo({top:cs.offsetTop,behavior:"smooth"});
-  const n=A.filter(a=>a!==null).length;$("pc").textContent=n?"موقعك اتبنى "+Math.round(n/N*100)+"%":"الموقع فاضي. أول إجابة هتبدأ البناء.";
-  $("pb").style.width=(i+1)/N*100+"%";
-  const mp=$("mp");mp.innerHTML="";
-  Q.forEach((_,k)=>{const b=document.createElement("button");b.setAttribute("aria-label","سؤال "+(k+1));b.className=(A[k]!==null?"d ":"")+(k==i?"c":"");b.onclick=()=>{i=k;render()};mp.append(b)});
- }
- function render(){
-  const q=Q[i],box=$("q"),my=i,first=!seen.has(i);seen.add(i);sure=false;$("wn").textContent="";
-  box.innerHTML='<div class="row"><div class="av" aria-hidden="true">✦</div><div class="bub"></div></div><div class="opts"></div>';
-  const bub=box.querySelector(".bub"),og=box.querySelector(".opts");
-  const reveal=()=>{if(my!==i)return;bub.textContent=q[1];
-   const opts=q[0]=="t"?[[1,"صح"],[0,"خطأ"]]:q.slice(2).map((t,k)=>[k,t]);
-   og.className="opts"+(q[0]=="t"?" tf":"");
-   opts.forEach(([v,t],k)=>{const b=document.createElement("button");b.className="opt"+(A[i]===v?" sel":"");b.style.animationDelay=(first?k*80:0)+"ms";
-    b.innerHTML=(q[0]=="t"?"":"<em>"+L[k]+"</em>")+"<span></span>";b.lastChild.textContent=t;
-    b.onclick=()=>{A[i]=v;og.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");build(true)};og.append(b)})};
-  if(first){bub.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';setTimeout(reveal,550)}else reveal();
-  $("qn").textContent="السؤال "+(i+1)+" من "+N;
-  $("pv").style.visibility=i?"visible":"hidden";$("nx").textContent=i==N-1?"تسليم الاختبار":"التالي";
-  build();
- }
- $("go").onclick=()=>{show(1);render();tick();tmr=setInterval(tick,1000)};
- $("pv").onclick=()=>{i--;render()};
- $("nx").onclick=()=>{
-  if(i<N-1){i++;render();return}
-  const miss=A.filter(a=>a===null).length;
-  if(miss&&!sure){sure=true;$("wn").textContent="باقي "+miss+" سؤال بلا إجابة. اضغط تسليم مرة تانية للتأكيد، أو ارجع لها من النقط تحت.";return}
-  submit()};
- document.addEventListener("keydown",e=>{
-  if(!$("s1").classList.contains("on"))return;
-  const o=[...document.querySelectorAll(".opt")];
-  if(/^[1-4]$/.test(e.key)&&o[e.key-1])o[e.key-1].click();
-  else if(e.key=="ArrowLeft"&&i<N-1)$("nx").click();else if(e.key=="ArrowRight"&&i>0)$("pv").click()});
- async function submit(){
-  if(done)return;done=true;clearInterval(tmr);show(2);build();$("rs").innerHTML="<p>جاري التصحيح...</p>";
-  try{const {s,j}=await post("/submit",{code:S.code,lec:+ID,answers:A,used:D-Math.max(left,0)});
-   if(s==409&&j.result)return result(j.result);
-   if(s==401){localStorage.removeItem("vc");location.replace("index.html");return}
-   if(s!=200)throw 0;result(j);
-  }catch(e){done=false;$("rs").innerHTML='<h2 class="err">تعذّر التسليم</h2><p>تأكد من الإنترنت وأعد المحاولة. إجاباتك محفوظة في الصفحة.</p><button class="btn" id="rt">إعادة التسليم</button>';$("rt").onclick=submit}
- }
- function tour(){const t0=performance.now(),max=PG.scrollHeight-PG.clientHeight;PG.scrollTop=0;
-  (function f(t){const k=Math.min((t-t0)/6000,1);PG.scrollTop=max*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)requestAnimationFrame(f)})(t0)}
- function result({score,total,pct,grade,msg}){
-  show(2);SEC.forEach(s=>s.classList.remove("cur"));EL.forEach((e,k)=>setTimeout(()=>e.classList.add("on"),k*50));setTimeout(tour,1600);
-  $("pc").textContent="موقعك اكتمل";$("fav").textContent="✅";
-  $("rs").innerHTML='<div class="ring"><svg viewBox="0 0 110 110"><circle class="tr" cx="55" cy="55" r="50"/><circle class="pr" id="pr" cx="55" cy="55" r="50"/></svg><div class="n" id="scr">0</div></div><h2></h2><p></p><a class="btn" href="app.html#'+ID+'">رجوع للمنصة</a>';
-  $("rs").querySelector("h2").textContent=grade;$("rs").querySelector("p").textContent=(msg||"")+" ("+score+" من "+total+")";
-  requestAnimationFrame(()=>{$("pr").style.strokeDashoffset=314*(1-pct/100)});
-  let c=0;const t=setInterval(()=>{c+=Math.max(1,Math.round(pct/40));if(c>=pct){c=pct;clearInterval(t)}$("scr").textContent=c+"%"},35);
- }
- sb();
- try{const {s,j}=await post("/login",{code:S.code});
-  if(s==401){localStorage.removeItem("vc");location.replace("index.html");return}
-  if(j.results&&j.results[ID]){result(j.results[ID]);return}
-  $("go").disabled=false;
- }catch(e){$("ht").className="hint err";$("ht").textContent="تعذّر الاتصال بالسيرفر، حدّث الصفحة."}
-}
+const $=i=>document.getElementById(i);
+try{const s=JSON.parse(localStorage.getItem("vc")||"null");if(s){$("cont").hidden=false;$("cont").textContent="أهلاً "+s.name+"، كمّل للمنصة"}}catch(e){}
+$("cd").oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");const ok=e.target.value.length>=4;$("go").disabled=!ok;$("fl").classList.toggle("ok",ok);$("ht").className="hint"+(ok?" ok":"");$("ht").textContent=ok?"تمام، اضغط دخول":"محتاج الكود عشان تدخل"};
+$("f").onsubmit=async e=>{e.preventDefault();const code=$("cd").value;$("go").disabled=true;$("ht").className="hint";$("ht").textContent="جاري التحقق...";
+ try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});
+  if(r.status==401){$("ht").className="hint err";$("ht").textContent="الكود غير صحيح أو موقوف";$("go").disabled=false;return}
+  if(!r.ok)throw 0;const j=await r.json();localStorage.setItem("vc",JSON.stringify({code,name:j.name}));location.href="app";
+ }catch(x){$("ht").className="hint err";$("ht").textContent="تعذّر الاتصال، حاول مرة تانية";$("go").disabled=false}};
 </script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | الصفحة لسه ما اتبنتش</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1020;--paper:#f4f2ff;--mute:#9a9cc4;--line:rgba(244,242,255,.15);--coral:#ff6b6b;--sun:#ffd166;--mint:#06d6a0;--sky:#4cc9f0;--vio:#7b61ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);background-image:radial-gradient(rgba(244,242,255,.07) 1px,transparent 1px);background-size:22px 22px;color:var(--paper);font:500 17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(45vmax 35vmax at 100% 0,rgba(123,97,255,.28),transparent),radial-gradient(35vmax 30vmax at 0 100%,rgba(255,107,107,.16),transparent);pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:22px;min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.brand{position:absolute;top:22px;right:22px;font:400 26px Lalezar}
+.grad{background:linear-gradient(100deg,var(--sun),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{font:400 clamp(110px,20vw,200px)/.9 Lalezar;letter-spacing:.02em}
+h1{font:400 clamp(30px,5vw,48px)/1.2 Lalezar;margin:10px 0 8px}
+p.lead{color:var(--mute);max-width:40ch;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{background:var(--sun);color:var(--ink);border-radius:999px;font:700 18px "IBM Plex Sans Arabic";padding:12px 30px;transition:transform .15s,background .2s;display:inline-block}
+.btn:hover{background:#fff}.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--paper);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--sun);background:transparent}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.win{border-radius:14px;overflow:hidden;background:#1b1f36;border:1px solid var(--line);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.chrome{direction:ltr;font:500 13px system-ui,sans-serif}
+.tabs{display:flex;align-items:flex-end;gap:12px;padding:9px 12px 0;background:#141830}
+.tl{display:flex;gap:7px;padding-bottom:12px}.tl i{width:11px;height:11px;border-radius:50%}.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+.tab{display:flex;align-items:center;gap:8px;background:#1b1f36;border-radius:10px 10px 0 0;padding:8px 12px;min-width:150px;color:#d9d7f5}
+.tab .tt{flex:1;direction:rtl;text-align:right;white-space:nowrap}.tab .x{color:var(--mute)}
+.sp{width:13px;height:13px;border-radius:50%;border:2px solid var(--mute);border-top-color:var(--coral);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tool{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b1f36;color:var(--mute)}
+.tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.addr{flex:1;display:flex;align-items:center;gap:8px;background:#0f1226;border-radius:99px;padding:5px 14px;color:#c9c7ec;overflow:hidden;white-space:nowrap}.addr svg{width:13px;height:13px;stroke:var(--coral)}
+.addr span{overflow:hidden;text-overflow:ellipsis}
+.pg{background:#fffaf3;padding:14px;display:flex;flex-direction:column;gap:12px;aspect-ratio:1.25;container-type:inline-size}
+.b{border-radius:10px;background:linear-gradient(135deg,var(--c1,#e8590c),var(--c2,#ffb26b));opacity:.12;filter:grayscale(1);animation:build 9s infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes build{0%{opacity:.12;filter:grayscale(1);transform:scale(.96)}8%,88%{opacity:1;filter:none;transform:none}100%{opacity:.12;filter:grayscale(1)}}
+.nav{display:flex;gap:10px;align-items:center;height:9%}.nav .b{height:100%}.nav .b:first-child{width:14%;border-radius:99px}.nav .b:nth-child(n+2){width:12%;--c1:#4cc9f0;--c2:#7b61ff}.nav .b:last-child{margin-inline-start:auto;width:16%;border-radius:99px;--c1:#2b1d16;--c2:#5b4636}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;flex:1.5}
+.hero .l{display:flex;flex-direction:column;gap:8px;justify-content:center}.hero .l .b:nth-child(1){height:22%;--c1:#ffd166;--c2:#ff6b6b}.hero .l .b:nth-child(2){height:9%;width:80%;--c1:#06d6a0;--c2:#4cc9f0}.hero .l .b:nth-child(3){height:12%;width:36%;border-radius:99px;--c1:#ff6b6b;--c2:#e8590c}
+.hero .r{border-radius:50%!important;aspect-ratio:1;margin:auto;max-height:100%;--c1:#7b61ff;--c2:#ff6b6b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.cards .b:nth-child(1){--c1:#4cc9f0;--c2:#7b61ff}.cards .b:nth-child(2){--c1:#06d6a0;--c2:#4cc9f0}
+.miss{border:2.5px dashed #e8590c;border-radius:10px;display:grid;place-items:center;font:400 clamp(26px,6cqw,44px) Lalezar;color:#e8590c;animation:miss 1.6s ease-in-out infinite;background:#e8590c14}
+@keyframes miss{50%{background:#e8590c30;transform:scale(1.04)}}
+.cap{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding-top:70px;gap:26px;text-align:center}p.lead{margin-inline:auto}.btns{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.b{opacity:1;filter:none}}
+</style>
+</head>
+<body>
+<a class="brand" href="/vibe-exam/">Vibe<span class="grad">Coding</span></a>
+<main class="wrap">
+<div>
+<div class="code grad" aria-hidden="true">404</div>
+<h1>الصفحة دي لسه ما اتبنتش</h1>
+<p class="lead">الرابط اللي فتحته مش موجود أو اتغيّر. ارجع للمنصة وكمّل من حيث وقفت.</p>
+<div class="btns"><a class="btn" href="/vibe-exam/">الصفحة الرئيسية</a><a class="btn ghost" href="/vibe-exam/app">منصتي</a></div>
+</div>
+<div aria-hidden="true">
+<div class="win">
+<div class="chrome">
+<div class="tabs"><span class="tl"><i></i><i></i><i></i></span><div class="tab"><span class="sp"></span><span class="tt">الصفحة مش موجودة</span><span class="x">×</span></div></div>
+<div class="tool">
+<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="opacity:.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+<div class="addr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span id="u">opaidamazed.github.io</span></div>
+</div>
+</div>
+<div class="pg">
+<div class="nav"><i class="b" style="--i:0"></i><i class="b" style="--i:1"></i><i class="b" style="--i:2"></i><i class="b" style="--i:3"></i><i class="b" style="--i:4"></i></div>
+<div class="hero"><div class="l"><i class="b" style="--i:5"></i><i class="b" style="--i:6"></i><i class="b" style="--i:7"></i></div><i class="b r" style="--i:8"></i></div>
+<div class="cards"><i class="b" style="--i:9"></i><i class="b" style="--i:10"></i><div class="miss">404</div></div>
+</div>
+</div>
+<div class="cap">الموقع بيتبني من الأول، وكل قطعة بتظهر بدورها. إلا دي.</div>
+</div>
+</main>
+<script>
+try{document.getElementById("u").textContent="opaidamazed.github.io"+decodeURIComponent(location.pathname).slice(0,60)}catch(e){}
+</script>
+</body>
+</html>

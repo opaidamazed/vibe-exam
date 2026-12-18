@@ -32,9 +32,9 @@ const $=i=>document.getElementById(i);
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 let S=null,R={};
 try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
-if(!S)location.replace("index.html");
+if(!S)location.replace("./");
 $("who").textContent=S.name;
-$("out").onclick=()=>{localStorage.removeItem("vc");location.href="index.html"};
+$("out").onclick=()=>{localStorage.removeItem("vc");location.href="./"};
 function list(){
  const v=$("v");v.innerHTML="";
  const total=LECTURES.filter(l=>l.exam).length,done=LECTURES.filter(l=>R[l.id]).length;
@@ -56,14 +56,14 @@ function lecture(id){
  v.append(f);
  const e=h("div","box sec");e.append(h("h3","","اختبار المحاضرة"));const r=R[l.id];
  if(r){e.append(h("div","res",r.score+" من "+r.total+" ("+r.pct+"%) · "+r.grade),h("p","muted",r.msg||""),h("p","muted","تم تسليم الاختبار. المحاولة واحدة فقط."))}
- else{e.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam.html?l="+l.id;b.style.marginTop="14px";e.append(b)}
+ else{e.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam?l="+l.id;b.style.marginTop="14px";e.append(b)}
  v.append(e);
 }
 function route(){const x=location.hash.slice(1);window.scrollTo(0,0);x?lecture(x):list()}
 addEventListener("hashchange",route);
 (async()=>{
  try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
-  if(r.status==401){localStorage.removeItem("vc");location.replace("index.html");return}
+  if(r.status==401){localStorage.removeItem("vc");location.replace("./");return}
   const j=await r.json();R=j.results||{};S.name=j.name;$("who").textContent=j.name}catch(e){}
  route();
 })();
