@@ -20,7 +20,7 @@
 .hero2 h1{margin:4px 0 0}.hero2 .lead{margin:8px 0 18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;background:rgba(244,242,255,.03)}
-.stat b{display:block;font:400 26px/1.1 Lalezar}.stat span{color:var(--mute);font-size:13.5px}
+.stat b{display:block;font:400 26px/1.1 Lalezar}.stat div span{color:var(--mute);font-size:13.5px}
 .prog{display:flex;align-items:center;gap:20px;justify-content:center;background:radial-gradient(80% 120% at 100% 0,rgba(255,209,102,.12),transparent),rgba(244,242,255,.04)}
 .prog h3{font-size:20px}
 .rg{position:relative;flex:none}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -65,7 +65,7 @@
 </head>
 <body>
 <div class="wrap">
-<div class="nav"><a class="brand" href="#">Vibe<span class="grad">Coding</span></a><span class="usr"><span class="av" id="av"></span><span id="who" class="muted"></span> <button class="btn ghost sm" id="out">خروج</button></span></div>
+<div class="nav"><a class="brand" href="#">Vibe<span class="grad">Coding</span></a><span class="usr"><span class="av" id="av"></span><span id="who" class="muted"></span> <a class="stu" href="me" title="ملفي الشخصي" aria-label="ملفي الشخصي" data-i="student"></a> <button class="btn ghost sm" id="out">خروج</button></span></div>
 <div id="v"></div>
 </div>
 <script src="data/icons.js"></script>
@@ -131,6 +131,7 @@ function lecture(id){
  const eb=h("div","box");eb.append(secTitle("quiz","اختبار المحاضرة"));
  if(r){const x=h("div","xres");x.append(ring(r.pct,104,"var(--mint)"));const y=h("div");y.append(h("h3","",r.grade),h("p","muted",r.score+" من "+r.total),h("p","muted",r.msg||""));x.append(y);eb.append(x,h("p","muted","تم تسليم الاختبار، والمحاولة واحدة فقط."))}
  else{eb.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam?l="+l.id;b.style.marginTop="14px";eb.append(b)}
+ if(l.lesson){const sb=h("div","box"),a=h("a","btn ghost","اقرأ شرح المحاضرة");a.href="lesson?l="+l.id;sb.append(secTitle("book","شرح المحاضرة"),a);col.append(sb)}
  col.append(fb,eb);g.append(tp,col);v.append(g);
  const av=LECTURES.filter(x=>!x.soon),i=av.findIndex(x=>x.id==l.id),pn=h("div","pn");
  const mk=(x,txt,cls)=>{const a=h("a",cls);a.href="#"+x.id;const s=h("span","ico sm go");s.innerHTML=icon("go");if(cls)a.append(s,txt);else a.append(txt,s);return a};

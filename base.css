@@ -34,4 +34,11 @@ input:focus{animation:none;box-shadow:0 0 0 4px rgba(255,209,102,.2)}
 .ico.sm{width:36px;height:36px;border-radius:11px;font-size:21px}
 .ico.lg{width:64px;height:64px;border-radius:20px;font-size:38px}
 .ico.xl{width:84px;height:84px;border-radius:26px;font-size:50px}
+/* شعارات الأدوات (data/brands.js) + زر الملف الشخصي */
+.bl{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#1b1f36;border:1.5px solid var(--line);vertical-align:middle;animation:bob 3.4s ease-in-out var(--d,0s) infinite}
+.bl .bsv{width:58%;height:58%;display:block}
+.bl.s{width:30px;height:30px;border-radius:9px;animation:none}
+@keyframes bob{50%{translate:0 -5px}}
+.usr{display:flex;align-items:center;gap:10px}
+.stu{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-size:26px}.stu:hover{border-color:var(--sun)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}

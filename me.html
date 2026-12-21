@@ -23,7 +23,7 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 .pf h1{font-size:clamp(32px,5vw,52px);line-height:1.1}
 .lvn{display:inline-flex;align-items:center;gap:8px;margin:8px 0 12px;font-weight:700;color:var(--sun)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span,.chips button{display:inline-flex;gap:7px;align-items:center;font:500 14px "IBM Plex Sans Arabic";color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:1px 14px 1px 12px;background:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips>span,.chips>button{display:inline-flex;gap:7px;align-items:center;font:500 14px "IBM Plex Sans Arabic";color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:1px 14px 1px 12px;background:transparent}
 .chips button{cursor:pointer}.chips button:hover{border-color:var(--sun);color:var(--paper)}
 .xp{margin-top:16px}.xp .t{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
 .xb{height:12px;border-radius:12px;background:var(--line);overflow:hidden}.xb b{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--sun),var(--coral),var(--vio));transition:width 1.4s cubic-bezier(.2,.8,.2,1);position:relative}
@@ -32,7 +32,7 @@
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
 .tile{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;background:rgba(244,242,255,.04);animation:up .6s both;animation-delay:calc(var(--n)*80ms)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
-.tile b{display:block;font:400 30px/1.1 Lalezar}.tile span{color:var(--mute);font-size:13.5px}
+.tile b{display:block;font:400 30px/1.1 Lalezar}.tile div span{color:var(--mute);font-size:13.5px}
 .dash{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.col{display:grid;gap:20px}
 .box h3{font-size:21px}.sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}.sech h3{flex:1}
 .next{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(76,201,240,.14),rgba(123,97,255,.14));border-color:rgba(76,201,240,.4)}
@@ -99,7 +99,7 @@ async function cert(l,r){
  x.fillStyle="#9a9cc4";x.font='600 40px "IBM Plex Sans Arabic"';x.fillText("تشهد منصة Vibe Coding مع عبيدة محي بأن",800,490);
  x.fillStyle="#f4f2ff";x.font="150px Lalezar";let fs=150;while(x.measureText(S.name).width>1300&&fs>60){fs-=6;x.font=fs+"px Lalezar"}x.fillText(S.name,800,650);
  x.strokeStyle=bg;x.lineWidth=4;x.beginPath();x.moveTo(430,690);x.lineTo(1170,690);x.stroke();
- x.fillStyle="#9a9cc4";x.font='600 40px "IBM Plex Sans Arabic"';x.fillText("قد أتمّ شرح واختبار",800,775);
+ x.fillStyle="#9a9cc4";x.font='600 40px "IBM Plex Sans Arabic"';x.fillText(l.lesson?"قد أتمّ شرح واختبار":"قد أتمّ اختبار",800,775);
  x.fillStyle="#ffd166";x.font="68px Lalezar";x.fillText("المحاضرة "+l.id+": "+l.title,800,860);
  x.fillStyle="#06d6a0";x.font='700 42px "IBM Plex Sans Arabic"';x.fillText("بنتيجة "+r.pct+"% · "+r.grade,800,925);
  x.fillStyle="#9a9cc4";x.font='500 30px "IBM Plex Sans Arabic"';x.textAlign="right";x.fillText("تاريخ الإصدار: "+fd(r.t||Date.now()),1480,1020);
@@ -110,7 +110,7 @@ async function main(){
  let j={};
  try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
   if(r.status==401){localStorage.removeItem("vc");location.replace("./");return}j=await r.json()}catch(e){$("v").append(h("p","muted","تعذّر الاتصال بالسيرفر، حدّث الصفحة."));return}
- S.name=j.name;const R=j.results||{},LS=j.lessons||{},ex=LECTURES.filter(l=>l.exam),done=ex.filter(l=>R[l.id]),les=ex.filter(l=>LS[l.id]);
+ S.name=j.name;const R=j.results||{},LS=j.lessons||{},ex=LECTURES.filter(l=>l.exam),done=ex.filter(l=>R[l.id]),withL=ex.filter(l=>l.lesson),les=withL.filter(l=>LS[l.id]),full=l=>(!l.lesson||LS[l.id])&&R[l.id];
  const avg=done.length?Math.round(done.reduce((s,l)=>s+R[l.id].pct,0)/done.length):null,best=done.length?Math.max(...done.map(l=>R[l.id].pct)):null;
  const xp=les.length*50+done.reduce((s,l)=>s+R[l.id].pct,0);
  let li=0;LV.forEach((x,i)=>{if(xp>=x[0])li=i});const nx=LV[li+1],cur=LV[li];
@@ -130,20 +130,20 @@ async function main(){
  pf.append(av,info);v.append(pf);
  const xpct=nx?Math.round((xp-cur[0])/(nx[0]-cur[0])*100):100;requestAnimationFrame(()=>requestAnimationFrame(()=>{xf.style.width=xpct+"%"}));
  // ---- tiles
- const tiles=h("div","tiles");[["book","شروحات منجزة",les.length+" / "+ex.length],["quiz","اختبارات منجزة",done.length+" / "+ex.length],["chart","متوسط نتائجك",avg===null?"-":avg+"%"],["trophy","أعلى نتيجة",best===null?"-":best+"%"]].forEach(([i,l,n],k)=>{const t=h("div","tile");t.style.setProperty("--n",k);t.append(I(i));const d=h("div");d.append(h("b","",n),h("span","",l));t.append(d);tiles.append(t)});v.append(tiles);
+ const tiles=h("div","tiles");[["book","شروحات منجزة",les.length+" / "+withL.length],["quiz","اختبارات منجزة",done.length+" / "+ex.length],["chart","متوسط نتائجك",avg===null?"-":avg+"%"],["trophy","أعلى نتيجة",best===null?"-":best+"%"]].forEach(([i,l,n],k)=>{const t=h("div","tile");t.style.setProperty("--n",k);t.append(I(i));const d=h("div");d.append(h("b","",n),h("span","",l));t.append(d);tiles.append(t)});v.append(tiles);
  // ---- columns
  const dash=h("div","dash"),A=h("div","col"),B=h("div","col");
  // next step
- let nxt=null;for(const l of ex){if(!LS[l.id]){nxt={i:"book",t:"كمّل بشرح المحاضرة "+l.id,p:l.title,href:"lesson?l="+l.id,b:"ابدأ الشرح"};break}if(!R[l.id]){nxt={i:"quiz",t:"جاهز تختبر نفسك؟",p:"اختبار المحاضرة "+l.id+": "+l.title,href:"exam?l="+l.id,b:"ابدأ الاختبار"};break}}
+ let nxt=null;for(const l of ex){if(l.lesson&&!LS[l.id]){nxt={i:"book",t:"كمّل بشرح المحاضرة "+l.id,p:l.title,href:"lesson?l="+l.id,b:"ابدأ الشرح"};break}if(!R[l.id]){nxt={i:"quiz",t:"جاهز تختبر نفسك؟",p:"اختبار المحاضرة "+l.id+": "+l.title,href:"exam?l="+l.id,b:"ابدأ الاختبار"};break}}
  const nb=h("div","box next");nb.append(I("target","lg"));const nd=h("div");
  if(nxt){nd.append(h("h3","",nxt.t),h("p","",nxt.p));const a=h("a","btn sm2",nxt.b);a.href=nxt.href;nd.append(a)}else nd.append(h("h3","","خلّصت كل المتاح"),h("p","","المحاضرات الجاية هتظهر هنا أول ما تتفتح."));
  nb.append(nd);A.append(nb);
  // progress
  const pb=h("div","box"),ph=h("div","sech");ph.append(I("blocks","sm"),h("h3","","تقدّمي في الكورس"));pb.append(ph);
- const ov=h("div","ov"),tot=ex.length*2,dn=les.length+done.length;ov.append(ring(tot?Math.round(dn/tot*100):0,92,"var(--sun)"));const ot=h("div");ot.append(h("b","",dn+" من "+tot+" خطوة"),h("p","muted","شرح + اختبار لكل محاضرة"));ov.append(ot);pb.append(ov);
+ const ov=h("div","ov"),tot=ex.length+withL.length,dn=les.length+done.length;ov.append(ring(tot?Math.round(dn/tot*100):0,92,"var(--sun)"));const ot=h("div");ot.append(h("b","",dn+" من "+tot+" خطوة"),h("p","muted","الشرح والاختبارات المتاحة"));ov.append(ot);pb.append(ov);
  LECTURES.forEach(l=>{const r=h("div","lrow");r.append(I(l.soon?"lock":"book","sm"));const m=h("div");m.append(h("h4","","المحاضرة "+l.id+": "+l.title));
   const st=h("div","st");
-  if(l.soon)st.append(h("span","pill","قريبًا"));else{const a=h("span","pill"+(LS[l.id]?" ok":""));a.innerHTML=icon(LS[l.id]?"check":"book");a.append(LS[l.id]?"الشرح تم":"الشرح لسه");const b=h("span","pill"+(R[l.id]?" ok":""));b.innerHTML=icon(R[l.id]?"check":"quiz");b.append(R[l.id]?"الاختبار "+R[l.id].pct+"%":"الاختبار لسه");st.append(a,b)}
+  if(l.soon)st.append(h("span","pill","قريبًا"));else{const a=h("span","pill"+(LS[l.id]?" ok":""));a.innerHTML=icon(LS[l.id]?"check":"book");a.append(LS[l.id]?"الشرح تم":"الشرح لسه");const b=h("span","pill"+(R[l.id]?" ok":""));b.innerHTML=icon(R[l.id]?"check":"quiz");b.append(R[l.id]?"الاختبار "+R[l.id].pct+"%":"الاختبار لسه");if(l.lesson)st.append(a);st.append(b)}
   m.append(st);r.append(m);
   if(!l.soon){const go=h("a");go.href="app#"+l.id;go.className="ico sm";go.style.border="0";go.style.background="none";go.innerHTML=icon("go");go.title="فتح المحاضرة";r.append(go)}else r.append(h("span"));
   pb.append(r)});
@@ -157,8 +157,8 @@ async function main(){
  evs.forEach(e=>{const r=h("div","ev");r.append(I(e.i,"sm"));const d=h("div");d.append(h("p","",e.x),h("small","",fd(e.t)));r.append(d);tl.append(r)});
  if(!evs.length)tl.append(h("p","empty","لسه مفيش نشاط. ابدأ بأول محاضرة."));tb.append(tl);A.append(tb);
  // badges
- const nn=notes().length,anyC=ex.some(l=>LS[l.id]&&R[l.id]);
- const BD=[["book","أول خطوة","أنهيت أول شرح",les.length>=1],["quiz","مختبر","سلّمت أول اختبار",done.length>=1],["medal","متفوق","نتيجة 90% أو أكتر",done.some(l=>R[l.id].pct>=90)],["crown","علامة كاملة","نتيجة 100%",done.some(l=>R[l.id].pct==100)],["bolt","سريع","اختبار في أقل من 15 دقيقة",done.some(l=>R[l.id].used>0&&R[l.id].used<900)],["trophy","محاضرة كاملة","شرح واختبار لمحاضرة",anyC],["note","منظّم","كتبت ملاحظاتك",nn>=1],["star","قارئ مجتهد","أنهيت شرحين",les.length>=2],["student","خريج الدفعة","خلّصت كل المتاح",ex.length>0&&ex.every(l=>LS[l.id]&&R[l.id])]];
+ const nn=notes().length,anyC=ex.some(full);
+ const BD=[["book","أول خطوة","أنهيت أول شرح",les.length>=1],["quiz","مختبر","سلّمت أول اختبار",done.length>=1],["medal","متفوق","نتيجة 90% أو أكتر",done.some(l=>R[l.id].pct>=90)],["crown","علامة كاملة","نتيجة 100%",done.some(l=>R[l.id].pct==100)],["bolt","سريع","اختبار في أقل من 15 دقيقة",done.some(l=>R[l.id].used>0&&R[l.id].used<900)],["trophy","محاضرة كاملة","شرح واختبار لمحاضرة",anyC],["note","منظّم","كتبت ملاحظاتك",nn>=1],["star","قارئ مجتهد","أنهيت شرحين",les.length>=2],["student","خريج الدفعة","خلّصت كل المتاح",ex.length>0&&ex.every(full)]];
  const bx=h("div","box"),bh=h("div","sech");bh.append(I("medal","sm"),h("h3","","الإنجازات"));const got=BD.filter(b=>b[3]).length;bh.append(h("span","pill ok",got+" / "+BD.length));bx.append(bh);
  const bg=h("div","bdgs");BD.forEach(([i,t,d,ok],k)=>{const b=h("div","bdg "+(ok?"got":"lock"));b.style.setProperty("--n",k);b.append(I(ok?i:"lock"),h("b","",t),h("small","",d));bg.append(b)});bx.append(bg);B.append(bx);
  // toolbox
@@ -167,8 +167,8 @@ async function main(){
  tx.append(tw,h("p","empty","الأدوات بتتفتح لما تنهي شرح المحاضرة اللي بتتكلم عنها."));B.append(tx);
  // certificates
  const cx=h("div","box"),chh=h("div","sech");chh.append(I("crown","sm"),h("h3","","شهاداتي"));cx.append(chh);let nc=0;
- ex.forEach(l=>{if(LS[l.id]&&R[l.id]){nc++;const c=h("div","cert");c.append(I("medal","sm"));const d=h("div");d.append(h("b","","شهادة المحاضرة "+l.id),h("small","",l.title));c.append(d);const b=h("button","btn sm2");b.innerHTML=icon("download");b.append("تحميل");b.onclick=()=>cert(l,R[l.id]);c.append(b);cx.append(c)}});
- if(!nc)cx.append(h("p","empty","هتتفتح لك شهادة كل محاضرة بعد ما تنهي الشرح والاختبار."));B.append(cx);
+ ex.forEach(l=>{if(full(l)){nc++;const c=h("div","cert");c.append(I("medal","sm"));const d=h("div");d.append(h("b","","شهادة المحاضرة "+l.id),h("small","",l.title));c.append(d);const b=h("button","btn sm2");b.innerHTML=icon("download");b.append("تحميل");b.onclick=()=>cert(l,R[l.id]);c.append(b);cx.append(c)}});
+ if(!nc)cx.append(h("p","empty","هتتفتح لك شهادة كل محاضرة بعد ما تنهي شرحها واختبارها."));B.append(cx);
  // notes
  const nx2=h("div","box"),nh=h("div","sech");nh.append(I("note","sm"),h("h3","","ملاحظاتي"));nx2.append(nh);
  notes().forEach(([l,t])=>{const a=h("a","nt");a.href="lesson?l="+l.id;a.append(h("b","","المحاضرة "+l.id),h("small","",t.length>110?t.slice(0,110)+"…":t));nx2.append(a)});

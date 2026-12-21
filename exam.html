@@ -126,15 +126,21 @@ async function init(){
  $("hi").textContent="أهلاً "+S.name+"، كل إجابة بتبني جزء من الموقع اللي قدامك، من الصفر لحد ما يشتغل.";$("fq").textContent=N;$("fm").textContent=LEC.minutes;
  document.head.insertAdjacentHTML("beforeend","<style>"+LEC.css+"</style>");$("site").innerHTML=LEC.html;
  const EL=[...document.querySelectorAll(".el")],SEC=[...document.querySelectorAll(".sec")],PG=$("pg");
- let i=0,A=Array(N).fill(null),seen=new Set(),left=D,tmr,sure=false,done=false;
+ let i=0,A=Array(N).fill(null),seen=new Set(),left=D,tmr,sure=false,done=false,t0=0;
+ const KEY="vx:"+S.code+":"+ID;
+ const save=()=>{if(!t0)return;try{localStorage.setItem(KEY,JSON.stringify({t0,A,i}))}catch(e){}};
+ const forget=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
  const show=n=>document.querySelectorAll(".screen").forEach((s,k)=>s.classList.toggle("on",k===n));
  const sb=()=>{const h=PG.scrollHeight;$("sbt").style.height=PG.clientHeight/h*100+"%";$("sbt").style.top=PG.scrollTop/h*100+"%"};
  PG.addEventListener("scroll",sb);addEventListener("resize",sb);
  const post=async(p,b)=>{const r=await fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return{s:r.status,j:await r.json().catch(()=>({}))}};
- function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tm").classList.toggle("low",left<=300);if(left--<=0)submit()}
+ function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("tm").classList.toggle("low",left<=300);if(left<=0)submit()}
+ const clock=()=>{left=Math.max(0,D-Math.floor((Date.now()-t0)/1000));tick()};
+ function start(){show(1);render();clock();if(!done)tmr=setInterval(clock,1000)}
  function loading(){const l=$("ld");l.classList.remove("run");void l.offsetWidth;l.classList.add("run");$("fav").classList.add("busy");$("tt").textContent="جاري التحميل...";
   setTimeout(()=>{$("fav").classList.remove("busy");$("tt").textContent=LEC.tab},750)}
  function build(pop){
+  save();
   const inQ=$("s1").classList.contains("on"),cs=EL[Math.min(i,N-1)].closest(".sec");
   EL.forEach((e,k)=>{if(A[k]!==null){if(!e.classList.contains("on")){e.classList.add("on","pin");setTimeout(()=>e.classList.remove("pin"),700)}}else e.classList.remove("on")});
   SEC.forEach(s=>s.classList.toggle("cur",inQ&&s===cs));
@@ -151,7 +157,7 @@ async function init(){
   const bub=box.querySelector(".bub"),og=box.querySelector(".opts");
   const reveal=()=>{if(my!==i)return;bub.textContent=q[1];
    if(q[0]=="f"){og.className="opts";const inp=document.createElement("input");inp.className="fb";inp.placeholder="اكتب إجابتك هنا";inp.value=A[my]||"";inp.maxLength=60;inp.autocomplete="off";inp.dir="auto";let tm;
-    inp.oninput=()=>{const v=inp.value.trim(),was=A[my]!==null;A[my]=v||null;clearTimeout(tm);tm=setTimeout(()=>build(!was&&!!v),350)};og.append(inp);inp.focus({preventScroll:true});return}
+    inp.oninput=()=>{const v=inp.value.trim(),was=A[my]!==null;A[my]=v||null;save();clearTimeout(tm);tm=setTimeout(()=>build(!was&&!!v),350)};og.append(inp);inp.focus({preventScroll:true});return}
    const opts=q[0]=="t"?[[1,"صح"],[0,"خطأ"]]:q.slice(2).map((t,k)=>[k,t]);
    og.className="opts"+(q[0]=="t"?" tf":"");
    opts.forEach(([v,t],k)=>{const b=document.createElement("button");b.className="opt"+(A[i]===v?" sel":"");b.style.animationDelay=(first?k*80:0)+"ms";
@@ -162,7 +168,7 @@ async function init(){
   $("pv").style.visibility=i?"visible":"hidden";$("nx").textContent=i==N-1?"تسليم الاختبار":"التالي";
   build();
  }
- $("go").onclick=()=>{show(1);render();tick();tmr=setInterval(tick,1000)};
+ $("go").onclick=()=>{t0=Date.now();start()};
  $("pv").onclick=()=>{i--;render()};
  $("nx").onclick=()=>{
   if(i<N-1){i++;render();return}
@@ -176,7 +182,7 @@ async function init(){
   else if(e.key=="ArrowLeft"&&i<N-1)$("nx").click();else if(e.key=="ArrowRight"&&i>0)$("pv").click()});
  async function submit(){
   if(done)return;done=true;clearInterval(tmr);show(2);build();$("rs").innerHTML="<p>جاري التصحيح...</p>";
-  try{const {s,j}=await post("/submit",{code:S.code,lec:+ID,answers:A,used:D-Math.max(left,0)});
+  try{const {s,j}=await post("/submit",{code:S.code,lec:+ID,answers:A,used:Math.min(D,D-left)});
    if(s==409&&j.result)return result(j.result);
    if(s==401){localStorage.removeItem("vc");location.replace("./");return}
    if(s!=200)throw 0;result(j);
@@ -185,7 +191,7 @@ async function init(){
  function tour(){const t0=performance.now(),max=PG.scrollHeight-PG.clientHeight;PG.scrollTop=0;
   (function f(t){const k=Math.min((t-t0)/6000,1);PG.scrollTop=max*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)requestAnimationFrame(f)})(t0)}
  function result({score,total,pct,grade,msg}){
-  show(2);SEC.forEach(s=>s.classList.remove("cur"));EL.forEach((e,k)=>setTimeout(()=>e.classList.add("on"),k*50));setTimeout(tour,1600);
+  forget();done=true;clearInterval(tmr);show(2);SEC.forEach(s=>s.classList.remove("cur"));EL.forEach((e,k)=>setTimeout(()=>e.classList.add("on"),k*50));setTimeout(tour,1600);
   $("pc").textContent="موقعك اكتمل";$("fav").textContent="✅";
   $("rs").innerHTML='<div class="ring"><svg viewBox="0 0 110 110"><circle class="tr" cx="55" cy="55" r="50"/><circle class="pr" id="pr" cx="55" cy="55" r="50"/></svg><div class="n" id="scr">0</div></div><h2></h2><p></p><a class="btn" href="app#'+ID+'">رجوع للمنصة</a>';
   $("rs").querySelector("h2").textContent=grade;$("rs").querySelector("p").textContent=(msg||"")+" ("+score+" من "+total+")";
@@ -196,6 +202,8 @@ async function init(){
  try{const {s,j}=await post("/login",{code:S.code});
   if(s==401){localStorage.removeItem("vc");location.replace("./");return}
   if(j.results&&j.results[ID]){result(j.results[ID]);return}
+  let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(sv&&sv.t0&&Array.isArray(sv.A)&&sv.A.length===N){t0=sv.t0;A=sv.A;i=Math.min(Math.max(sv.i|0,0),N-1);start();return}
   $("go").disabled=false;
  }catch(e){$("ht").className="hint err";$("ht").textContent="تعذّر الاتصال بالسيرفر، حدّث الصفحة."}
 }

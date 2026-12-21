@@ -1,9 +1,11 @@
-// Cloudflare Worker: يصحح الاختبار ويحفظ النتائج في KV، وفيه صفحة نتائج للمدرب.
-// الإعداد: اربط KV Namespace باسم RESULTS، وغيّر ADMIN_PASS تحت.
-// صفحة النتائج:  https://<worker>/results?p=ADMIN_PASS
+// Cloudflare Worker: أكواد الدخول، تصحيح الاختبارات، تقدّم المتدرب، ولوحة المدرب.
+// الإعداد: KV Namespace باسم RESULTS · Secrets: ADMIN_EMAIL و ADMIN_PASS
 
-const ADMIN_PASS = "change-me";
-const KEY = [1,1,0,1,0,2,1,1,0,1,1,0,1,0, 1,1,0,1,0,1,1,0,1,1, 0,0,0,0,1,0];
+// مفاتيح التصحيح: اختيار من متعدد = رقم الاختيار (0..3) · صح/خطأ = 1 صح، 0 خطأ · أكمل = مصفوفة إجابات مقبولة
+const KEYS = {
+  1: [1,1,0,1,0,2,1,1,0,1,1,0,1,0, 1,1,0,1,0,1,1,0,1,1, 0,0,0,0,1,0],
+  2: [1,0,3,0,1,1,0,2,3,0,0,0,0,0,0, 1,1,1,0,1,1,1,1,0,1, 1,0,1,3,0],
+};
 
 const grade = p =>
   p >= 90 ? ["ممتاز", "أداء رائع، فاهم المحاضرة بشكل ممتاز."] :
@@ -12,36 +14,117 @@ const grade = p =>
   p >= 50 ? ["مقبول", "راجع المحاضرة مرة تانية وركز على الأدوات ووظيفة كل واحدة."] :
             ["يحتاج مراجعة", "محتاج تعيد المحاضرة بتركيز قبل ما نكمل."];
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const clean = s => String(s).toLowerCase().replace(/[\s\-_]/g, "");
+const correct = (k, a) => Array.isArray(k) ? typeof a === "string" && k.some(x => clean(x) === clean(a)) : a === k;
+const meta = async (env, k) => (await env.RESULTS.getWithMetadata(k)).metadata;
+const student = async (env, c) => { const m = c && await meta(env, "c:" + c); return m && m.active ? m : null; };
+
+async function listAll(env, prefix) {
+  const out = [];
+  let cursor;
+  do {
+    const r = await env.RESULTS.list({ prefix, cursor });
+    out.push(...r.keys);
+    cursor = r.list_complete ? undefined : r.cursor;
+  } while (cursor);
+  return out;
+}
+
+// دخول المدرب: 8 محاولات غلط كل 15 دقيقة لكل IP
+async function admin(env, req, b) {
+  const k = "f:" + (req.headers.get("CF-Connecting-IP") || "?");
+  const fails = +(await env.RESULTS.get(k)) || 0;
+  if (fails >= 8) return J({ error: "rate" }, 429);
+  const ok = !!env.ADMIN_PASS && !!env.ADMIN_EMAIL && b.p === env.ADMIN_PASS &&
+    String(b.e || "").trim().toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
+  if (ok) return null;
+  await env.RESULTS.put(k, String(fails + 1), { expirationTtl: 900 });
+  return J({ error: "auth" }, 401);
+}
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
+    const path = new URL(req.url).pathname;
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (req.method !== "POST") return J({ error: "nf" }, 404);
+    if (!env.RESULTS) return J({ error: "kv" }, 500);
 
-    if (req.method === "GET" && url.pathname === "/results") {
-      if (url.searchParams.get("p") !== ADMIN_PASS) return new Response("Not found", { status: 404 });
-      const list = await env.RESULTS.list({ prefix: "r:", limit: 1000 });
-      const rows = list.keys.map(k => k.metadata).filter(Boolean).sort((a, b) => b.t - a.t);
-      const avg = rows.length ? Math.round(rows.reduce((s, r) => s + r.pct, 0) / rows.length) : 0;
-      const tr = rows.map(r => `<tr><td>${esc(r.name)}<small>${new Date(r.t).toLocaleString("ar-EG", { timeZone: "Africa/Cairo" })}</small></td><td>${r.score}/${r.total} (${r.pct}%)</td><td>${esc(r.grade)}</td><td>${Math.floor(r.used / 60)}د ${r.used % 60}ث</td><td>${r.wrong.join("، ") || "لا يوجد"}</td></tr>`).join("");
-      return new Response(`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>النتائج</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#0d1020;color:#f4f2ff;max-width:960px;margin:auto;padding:24px}h1{margin:0 0 4px}p{color:#9a9cc4;margin:0 0 18px}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:12px 8px;border-bottom:1px solid #ffffff26;vertical-align:top}th{color:#9a9cc4;font-weight:500}small{display:block;color:#9a9cc4}</style><h1>نتائج المتدربين</h1><p>${rows.length} متدرب، المتوسط ${avg}%</p><table><tr><th>الاسم</th><th>الدرجة</th><th>التقييم</th><th>الوقت</th><th>الأسئلة الغلط</th></tr>${tr || '<tr><td colspan="5">لا توجد نتائج بعد.</td></tr>'}</table></html>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    let b;
+    try { b = await req.json(); } catch { return J({ error: "bad" }, 400); }
+    if (!b || typeof b !== "object") return J({ error: "bad" }, 400);
+
+    if (path === "/login" || path === "/submit" || path === "/progress") {
+      const code = norm(b.code), st = await student(env, code);
+      if (!st) return J({ error: "code" }, 401);
+
+      if (path === "/login") {
+        const results = {}, lessons = {};
+        const ids = new Set(Object.keys(KEYS));
+        await Promise.all([...ids].map(async id => {
+          const [r, l] = await Promise.all([meta(env, "a:" + code + ":" + id), meta(env, "p:" + code + ":" + id)]);
+          if (r) results[id] = r;
+          if (l) lessons[id] = l;
+        }));
+        return J({ name: st.name, joined: st.t, results, lessons });
+      }
+
+      const lec = String(+b.lec), key = KEYS[lec];
+      if (!key) return J({ error: "bad" }, 400);
+
+      if (path === "/progress") {
+        const pk = "p:" + code + ":" + lec;
+        let done = await meta(env, pk);
+        if (!done) { done = { t: Date.now() }; await env.RESULTS.put(pk, "1", { metadata: done }); }
+        return J({ done });
+      }
+
+      if (!Array.isArray(b.answers) || b.answers.length !== key.length) return J({ error: "bad" }, 400);
+      const ak = "a:" + code + ":" + lec, prev = await meta(env, ak);
+      if (prev) return J({ error: "done", result: prev }, 409);
+      const wrong = [];
+      let score = 0;
+      key.forEach((k, i) => (correct(k, b.answers[i]) ? score++ : wrong.push(i + 1)));
+      const total = key.length, pct = Math.round((score / total) * 100), [g, msg] = grade(pct);
+      const t = Date.now(), used = Math.max(0, Math.round(+b.used) || 0);
+      const res = { score, total, pct, grade: g, msg, used, t };
+      await env.RESULTS.put(ak, "1", { metadata: res });
+      await env.RESULTS.put("r:" + t + ":" + crypto.randomUUID().slice(0, 6), "1", { metadata: { name: st.name, code, lec: +lec, score, total, pct, grade: g, used, wrong, t } });
+      return J(res);
     }
 
-    if (req.method !== "POST") return new Response("Not found", { status: 404 });
-    let b;
-    try { b = await req.json(); } catch { return new Response("Bad request", { status: 400, headers: cors }); }
-    if (!Array.isArray(b.answers) || b.answers.length !== KEY.length) return new Response("Bad request", { status: 400, headers: cors });
+    if (path === "/api/data" || path === "/api/code" || path === "/api/revoke") {
+      const denied = await admin(env, req, b);
+      if (denied) return denied;
 
-    const wrong = [];
-    let score = 0;
-    KEY.forEach((k, i) => (b.answers[i] === k ? score++ : wrong.push(i + 1)));
-    const total = KEY.length, pct = Math.round((score / total) * 100);
-    const [g, msg] = grade(pct);
-    const meta = { name: String(b.name || "بدون اسم").slice(0, 60), score, total, pct, grade: g, used: Math.max(0, +b.used || 0), wrong, t: Date.now() };
-    await env.RESULTS.put("r:" + meta.t + ":" + crypto.randomUUID().slice(0, 6), "", { metadata: meta });
+      if (path === "/api/data") {
+        const [c, r] = await Promise.all([listAll(env, "c:"), listAll(env, "r:")]);
+        return J({
+          codes: c.filter(k => k.metadata).map(k => ({ code: k.name.slice(2), ...k.metadata })).sort((a, b) => b.t - a.t),
+          // النتائج اللي اتحفظت بالنسخة القديمة ملهاش lec، فبتتحسب للمحاضرة الأولى
+          results: r.map(k => k.metadata).filter(Boolean).map(x => ({ lec: 1, ...x })).sort((a, b) => b.t - a.t),
+        });
+      }
 
-    return new Response(JSON.stringify({ score, total, pct, grade: g, msg }), { headers: { ...cors, "Content-Type": "application/json" } });
+      if (path === "/api/code") {
+        const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        let code;
+        do {
+          code = "";
+          crypto.getRandomValues(new Uint8Array(6)).forEach(x => { code += A[x % A.length]; });
+        } while (await meta(env, "c:" + code));
+        await env.RESULTS.put("c:" + code, "1", { metadata: { name: String(b.name || "").trim().slice(0, 60) || "متدرب", active: true, t: Date.now() } });
+        return J({ code });
+      }
+
+      const k = "c:" + norm(b.code), m = await meta(env, k);
+      if (!m) return J({ error: "nf" }, 404);
+      await env.RESULTS.put(k, "1", { metadata: { ...m, active: !!b.active } });
+      return J({ ok: true });
+    }
+
+    return J({ error: "nf" }, 404);
   },
 };
