@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ملفي الشخصي | Vibe Coding</title>
+<meta name="theme-color" content="#0d1020">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.muted{color:var(--mute);font-size:15px}
+.stu.on{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,209,102,.18)}
+.pf{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:28px;margin-bottom:20px;background:radial-gradient(70% 140% at 100% 0,rgba(123,97,255,.28),transparent),radial-gradient(60% 120% at 0 100%,rgba(255,107,107,.14),transparent),rgba(244,242,255,.04)}
+.av2{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font:400 56px Lalezar;color:var(--ink)}
+.av2:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--mint),var(--sky),var(--vio),var(--coral));animation:spin 8s linear infinite}
+.av2 b{position:relative;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--sun),var(--coral));font-weight:400}
+.av2 .lv{position:absolute;bottom:-4px;inset-inline-end:-4px;z-index:2;width:42px;height:42px;border-radius:50%;background:var(--ink);border:2px solid var(--sun);display:grid;place-items:center;font:400 20px Lalezar;color:var(--sun)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pf h1{font-size:clamp(32px,5vw,52px);line-height:1.1}
+.lvn{display:inline-flex;align-items:center;gap:8px;margin:8px 0 12px;font-weight:700;color:var(--sun)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span,.chips button{display:inline-flex;gap:7px;align-items:center;font:500 14px "IBM Plex Sans Arabic";color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:1px 14px 1px 12px;background:transparent}
+.chips button{cursor:pointer}.chips button:hover{border-color:var(--sun);color:var(--paper)}
+.xp{margin-top:16px}.xp .t{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.xb{height:12px;border-radius:12px;background:var(--line);overflow:hidden}.xb b{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--sun),var(--coral),var(--vio));transition:width 1.4s cubic-bezier(.2,.8,.2,1);position:relative}
+.xb b:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45),transparent 70%);transform:translateX(120%);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(-120%)}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.tile{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;background:rgba(244,242,255,.04);animation:up .6s both;animation-delay:calc(var(--n)*80ms)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.tile b{display:block;font:400 30px/1.1 Lalezar}.tile span{color:var(--mute);font-size:13.5px}
+.dash{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}.col{display:grid;gap:20px}
+.box h3{font-size:21px}.sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}.sech h3{flex:1}
+.next{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(76,201,240,.14),rgba(123,97,255,.14));border-color:rgba(76,201,240,.4)}
+.next h3{font-size:19px}.next p{color:var(--mute);font-size:15px;margin-bottom:10px}
+.rg{position:relative;flex:none}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:9;stroke-linecap:round}.rg .tr{stroke:var(--line)}.rg .pr{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}.rg span{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--s)*.27) Lalezar}
+.ov{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.lrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lrow h4{font-size:17px;line-height:1.35}.lrow .st{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:99px;padding:0 12px;background:rgba(244,242,255,.08);color:var(--mute)}.pill.ok{background:rgba(6,214,160,.16);color:var(--mint)}.pill .ic{font-size:15px}
+.tl{position:relative;padding-inline-start:4px}.ev{display:flex;gap:14px;align-items:flex-start;padding:8px 0;position:relative}
+.ev:not(:last-child):after{content:"";position:absolute;inset-inline-start:17px;top:44px;bottom:-8px;width:2px;background:var(--line)}
+.ev p{font-size:15px;line-height:1.5}.ev small{color:var(--mute);font-size:13px}
+.bdgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bdg{position:relative;text-align:center;border:1.5px solid var(--line);border-radius:18px;padding:12px 6px;background:rgba(244,242,255,.04);overflow:hidden}
+.bdg .ico{margin:0 auto 6px}.bdg b{display:block;font-size:13.5px;line-height:1.3}.bdg small{display:block;color:var(--mute);font-size:11.5px;line-height:1.35;margin-top:2px}
+.bdg.lock{opacity:.55}.bdg.lock .ico{filter:grayscale(1) brightness(.8)}
+.bdg.got{border-color:rgba(255,209,102,.5);background:linear-gradient(160deg,rgba(255,209,102,.12),rgba(244,242,255,.03))}
+.bdg.got:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18),transparent 65%);transform:translateX(130%);animation:shine2 4s ease-in-out infinite;animation-delay:calc(var(--n)*.5s)}
+@keyframes shine2{50%,100%{transform:translateX(-130%)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap}.tools .bl.off{opacity:.22;filter:grayscale(1);animation:none}
+.cert{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cert div{flex:1}.cert b{font-size:15px;display:block;line-height:1.35}.cert small{color:var(--mute);font-size:13px}
+.btn.sm2{font-size:14px;padding:5px 16px;display:inline-flex;gap:8px;align-items:center}
+.nt{display:block;border-top:1px solid var(--line);padding:10px 0}.nt:hover b{color:var(--sun)}.nt b{font-size:15px}.nt small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}
+.empty{color:var(--mute);font-size:15px;padding:6px 0}
+@media(max-width:900px){.pf{grid-template-columns:1fr;text-align:center;justify-items:center}.chips{justify-content:center}.tiles{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.bdgs{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.av2:before,.xb b:after,.bdg.got:after,.tile{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="brand" href="app">Vibe<span class="grad">Coding</span></a><span class="usr"><a class="stu on" href="me" title="ملفي الشخصي" aria-label="ملفي الشخصي" data-i="student"></a><button class="btn ghost sm" id="out">خروج</button></span></div>
+<a class="muted" href="app">← المحاضرات</a>
+<div id="v" style="margin-top:14px"></div>
+</div>
+<script src="data/icons.js"></script>
+<script src="data/brands.js"></script>
+<script src="data/config.js"></script>
+<script src="data/lectures.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const I=(n,c)=>{const e=h("span","ico "+(c||""));e.innerHTML=icon(n);return e};
+const chip=(n,t)=>{const s=h("span");s.innerHTML=icon(n);s.append(t);return s};
+const fd=t=>new Date(t).toLocaleDateString("ar-EG",{dateStyle:"long"});
+const LV=[[0,"مبتدئ"],[50,"متعلّم"],[120,"مستكشف"],[200,"محترف"],[300,"خبير"],[450,"أسطورة"]];
+const TOOLS={1:["github","firebase","cloudflare","claude","chatgpt"],2:["googledrive","gmail","anthropic"]};
+let S=null;try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
+if(!S)location.replace("./");
+$("out").onclick=()=>{localStorage.removeItem("vc");location.href="./"};
+function ring(p,s,col){const c=2*Math.PI*42,d=h("div","rg");d.style.width=d.style.height=s+"px";d.style.setProperty("--s",s+"px");
+ d.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="tr"/><circle cx="50" cy="50" r="42" class="pr" style="stroke:'+col+';stroke-dasharray:'+c.toFixed(1)+';stroke-dashoffset:'+c.toFixed(1)+'"/></svg><span></span>';d.lastChild.textContent=p+"%";
+ const pr=d.querySelector(".pr");requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.style.strokeDashoffset=(c*(1-p/100)).toFixed(1)}));return d}
+function notes(){const o=[];LECTURES.forEach(l=>{try{const t=localStorage.getItem("vn:"+S.code+":"+l.id);if(t&&t.trim())o.push([l,t.trim()])}catch(e){}});return o}
+async function cert(l,r){
+ await document.fonts.load("90px Lalezar");await document.fonts.load('600 40px "IBM Plex Sans Arabic"');
+ const c=document.createElement("canvas");c.width=1600;c.height=1130;const x=c.getContext("2d");x.direction="rtl";x.textAlign="center";
+ x.fillStyle="#0d1020";x.fillRect(0,0,1600,1130);
+ [[1500,60,700,"rgba(123,97,255,.38)"],[100,1080,640,"rgba(255,107,107,.22)"],[800,1180,520,"rgba(6,214,160,.16)"]].forEach(([a,b,rr,col])=>{const g=x.createRadialGradient(a,b,0,a,b,rr);g.addColorStop(0,col);g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(0,0,1600,1130)});
+ const bg=x.createLinearGradient(0,0,1600,0);bg.addColorStop(0,"#ffd166");bg.addColorStop(.5,"#ff6b6b");bg.addColorStop(1,"#7b61ff");
+ x.lineWidth=8;x.strokeStyle=bg;x.beginPath();x.roundRect(40,40,1520,1050,36);x.stroke();
+ x.lineWidth=2;x.strokeStyle="rgba(244,242,255,.25)";x.beginPath();x.roundRect(70,70,1460,990,24);x.stroke();
+ x.save();x.translate(800,170);x.scale(3.2,3.2);x.lineCap="round";x.lineJoin="round";x.lineWidth=9;x.strokeStyle=bg;x.stroke(new Path2D("M-17 -14 0 15 17 -14"));x.fillStyle="#06d6a0";x.beginPath();x.arc(19,-19,4.5,0,7);x.fill();x.restore();
+ x.fillStyle=bg;x.font="130px Lalezar";x.fillText("شهادة إتمام",800,400);
+ x.fillStyle="#9a9cc4";x.font='600 40px "IBM Plex Sans Arabic"';x.fillText("تشهد منصة Vibe Coding مع عبيدة محي بأن",800,490);
+ x.fillStyle="#f4f2ff";x.font="150px Lalezar";let fs=150;while(x.measureText(S.name).width>1300&&fs>60){fs-=6;x.font=fs+"px Lalezar"}x.fillText(S.name,800,650);
+ x.strokeStyle=bg;x.lineWidth=4;x.beginPath();x.moveTo(430,690);x.lineTo(1170,690);x.stroke();
+ x.fillStyle="#9a9cc4";x.font='600 40px "IBM Plex Sans Arabic"';x.fillText("قد أتمّ شرح واختبار",800,775);
+ x.fillStyle="#ffd166";x.font="68px Lalezar";x.fillText("المحاضرة "+l.id+": "+l.title,800,860);
+ x.fillStyle="#06d6a0";x.font='700 42px "IBM Plex Sans Arabic"';x.fillText("بنتيجة "+r.pct+"% · "+r.grade,800,925);
+ x.fillStyle="#9a9cc4";x.font='500 30px "IBM Plex Sans Arabic"';x.textAlign="right";x.fillText("تاريخ الإصدار: "+fd(r.t||Date.now()),1480,1020);
+ x.textAlign="left";x.fillStyle="#f4f2ff";x.font="52px Lalezar";x.fillText("عبيدة محي",150,1000);x.fillStyle="#9a9cc4";x.font='500 28px "IBM Plex Sans Arabic"';x.fillText("المدرب",150,1040);
+ x.strokeStyle="rgba(244,242,255,.3)";x.lineWidth=2;x.beginPath();x.moveTo(150,1010);x.lineTo(420,1010);x.stroke();
+ const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="certificate-lecture-"+l.id+".png";a.click()}
+async function main(){
+ let j={};
+ try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
+  if(r.status==401){localStorage.removeItem("vc");location.replace("./");return}j=await r.json()}catch(e){$("v").append(h("p","muted","تعذّر الاتصال بالسيرفر، حدّث الصفحة."));return}
+ S.name=j.name;const R=j.results||{},LS=j.lessons||{},ex=LECTURES.filter(l=>l.exam),done=ex.filter(l=>R[l.id]),les=ex.filter(l=>LS[l.id]);
+ const avg=done.length?Math.round(done.reduce((s,l)=>s+R[l.id].pct,0)/done.length):null,best=done.length?Math.max(...done.map(l=>R[l.id].pct)):null;
+ const xp=les.length*50+done.reduce((s,l)=>s+R[l.id].pct,0);
+ let li=0;LV.forEach((x,i)=>{if(xp>=x[0])li=i});const nx=LV[li+1],cur=LV[li];
+ const v=$("v");
+ // ---- profile
+ const pf=h("div","box pf"),av=h("div","av2"),ab=h("b","",(S.name.trim()[0]||"م")),lv=h("span","lv",String(li+1));av.append(ab,lv);
+ const info=h("div");info.append(h("h1","",S.name));
+ const lvn=h("div","lvn");lvn.innerHTML=icon("crown");lvn.append("المستوى "+(li+1)+" · "+cur[1]);info.append(lvn);
+ const ch=h("div","chips");
+ if(j.joined){ch.append(chip("calendar","انضممت "+fd(j.joined)));const dd=Math.max(1,Math.ceil((Date.now()-j.joined)/864e5));ch.append(chip("clock",dd+" يوم معانا"))}
+ const code=S.code,mask=code.slice(0,2)+"•".repeat(Math.max(0,code.length-3))+code.slice(-1);
+ const cb=h("button");cb.innerHTML=icon("lock");const cs=h("span","",mask);cb.append(cs);let shown=false;cb.title="اضغط لإظهار الكود ونسخه";
+ cb.onclick=async()=>{if(!shown){cs.textContent=code;shown=true;try{await navigator.clipboard.writeText(code);cs.textContent=code+" (اتنسخ)"}catch(e){}setTimeout(()=>{cs.textContent=mask;shown=false},3000)}};
+ ch.append(cb);info.append(ch);
+ const xpb=h("div","xp"),xt=h("div","t");xt.append(h("span","",xp+" نقطة خبرة"),h("span","",nx?"الباقي "+(nx[0]-xp)+" للمستوى "+nx[1]:"وصلت لأعلى مستوى"));
+ const xb=h("div","xb"),xf=h("b");xb.append(xf);xpb.append(xt,xb);info.append(xpb);
+ pf.append(av,info);v.append(pf);
+ const xpct=nx?Math.round((xp-cur[0])/(nx[0]-cur[0])*100):100;requestAnimationFrame(()=>requestAnimationFrame(()=>{xf.style.width=xpct+"%"}));
+ // ---- tiles
+ const tiles=h("div","tiles");[["book","شروحات منجزة",les.length+" / "+ex.length],["quiz","اختبارات منجزة",done.length+" / "+ex.length],["chart","متوسط نتائجك",avg===null?"-":avg+"%"],["trophy","أعلى نتيجة",best===null?"-":best+"%"]].forEach(([i,l,n],k)=>{const t=h("div","tile");t.style.setProperty("--n",k);t.append(I(i));const d=h("div");d.append(h("b","",n),h("span","",l));t.append(d);tiles.append(t)});v.append(tiles);
+ // ---- columns
+ const dash=h("div","dash"),A=h("div","col"),B=h("div","col");
+ // next step
+ let nxt=null;for(const l of ex){if(!LS[l.id]){nxt={i:"book",t:"كمّل بشرح المحاضرة "+l.id,p:l.title,href:"lesson?l="+l.id,b:"ابدأ الشرح"};break}if(!R[l.id]){nxt={i:"quiz",t:"جاهز تختبر نفسك؟",p:"اختبار المحاضرة "+l.id+": "+l.title,href:"exam?l="+l.id,b:"ابدأ الاختبار"};break}}
+ const nb=h("div","box next");nb.append(I("target","lg"));const nd=h("div");
+ if(nxt){nd.append(h("h3","",nxt.t),h("p","",nxt.p));const a=h("a","btn sm2",nxt.b);a.href=nxt.href;nd.append(a)}else nd.append(h("h3","","خلّصت كل المتاح"),h("p","","المحاضرات الجاية هتظهر هنا أول ما تتفتح."));
+ nb.append(nd);A.append(nb);
+ // progress
+ const pb=h("div","box"),ph=h("div","sech");ph.append(I("blocks","sm"),h("h3","","تقدّمي في الكورس"));pb.append(ph);
+ const ov=h("div","ov"),tot=ex.length*2,dn=les.length+done.length;ov.append(ring(tot?Math.round(dn/tot*100):0,92,"var(--sun)"));const ot=h("div");ot.append(h("b","",dn+" من "+tot+" خطوة"),h("p","muted","شرح + اختبار لكل محاضرة"));ov.append(ot);pb.append(ov);
+ LECTURES.forEach(l=>{const r=h("div","lrow");r.append(I(l.soon?"lock":"book","sm"));const m=h("div");m.append(h("h4","","المحاضرة "+l.id+": "+l.title));
+  const st=h("div","st");
+  if(l.soon)st.append(h("span","pill","قريبًا"));else{const a=h("span","pill"+(LS[l.id]?" ok":""));a.innerHTML=icon(LS[l.id]?"check":"book");a.append(LS[l.id]?"الشرح تم":"الشرح لسه");const b=h("span","pill"+(R[l.id]?" ok":""));b.innerHTML=icon(R[l.id]?"check":"quiz");b.append(R[l.id]?"الاختبار "+R[l.id].pct+"%":"الاختبار لسه");st.append(a,b)}
+  m.append(st);r.append(m);
+  if(!l.soon){const go=h("a");go.href="app#"+l.id;go.className="ico sm";go.style.border="0";go.style.background="none";go.innerHTML=icon("go");go.title="فتح المحاضرة";r.append(go)}else r.append(h("span"));
+  pb.append(r)});
+ A.append(pb);
+ // timeline
+ const evs=[];if(j.joined)evs.push({t:j.joined,i:"calendar",x:"انضممت للكورس"});
+ Object.keys(LS).forEach(k=>{const l=LECTURES.find(x=>x.id==k);if(l)evs.push({t:LS[k].t,i:"book",x:"أنهيت شرح المحاضرة "+k+": "+l.title})});
+ Object.keys(R).forEach(k=>{const l=LECTURES.find(x=>x.id==k);if(l&&R[k].t)evs.push({t:R[k].t,i:"quiz",x:"سلّمت اختبار المحاضرة "+k+" بنتيجة "+R[k].pct+"%"})});
+ evs.sort((a,b)=>b.t-a.t);
+ const tb=h("div","box"),th=h("div","sech");th.append(I("clock","sm"),h("h3","","سجل النشاط"));tb.append(th);const tl=h("div","tl");
+ evs.forEach(e=>{const r=h("div","ev");r.append(I(e.i,"sm"));const d=h("div");d.append(h("p","",e.x),h("small","",fd(e.t)));r.append(d);tl.append(r)});
+ if(!evs.length)tl.append(h("p","empty","لسه مفيش نشاط. ابدأ بأول محاضرة."));tb.append(tl);A.append(tb);
+ // badges
+ const nn=notes().length,anyC=ex.some(l=>LS[l.id]&&R[l.id]);
+ const BD=[["book","أول خطوة","أنهيت أول شرح",les.length>=1],["quiz","مختبر","سلّمت أول اختبار",done.length>=1],["medal","متفوق","نتيجة 90% أو أكتر",done.some(l=>R[l.id].pct>=90)],["crown","علامة كاملة","نتيجة 100%",done.some(l=>R[l.id].pct==100)],["bolt","سريع","اختبار في أقل من 15 دقيقة",done.some(l=>R[l.id].used>0&&R[l.id].used<900)],["trophy","محاضرة كاملة","شرح واختبار لمحاضرة",anyC],["note","منظّم","كتبت ملاحظاتك",nn>=1],["star","قارئ مجتهد","أنهيت شرحين",les.length>=2],["student","خريج الدفعة","خلّصت كل المتاح",ex.length>0&&ex.every(l=>LS[l.id]&&R[l.id])]];
+ const bx=h("div","box"),bh=h("div","sech");bh.append(I("medal","sm"),h("h3","","الإنجازات"));const got=BD.filter(b=>b[3]).length;bh.append(h("span","pill ok",got+" / "+BD.length));bx.append(bh);
+ const bg=h("div","bdgs");BD.forEach(([i,t,d,ok],k)=>{const b=h("div","bdg "+(ok?"got":"lock"));b.style.setProperty("--n",k);b.append(I(ok?i:"lock"),h("b","",t),h("small","",d));bg.append(b)});bx.append(bg);B.append(bx);
+ // toolbox
+ const tx=h("div","box"),thh=h("div","sech");thh.append(I("blocks","sm"),h("h3","","صندوق أدواتي"));tx.append(thh);const tw=h("div","tools");
+ Object.keys(TOOLS).forEach(k=>TOOLS[k].forEach((b,i)=>{const e=h("span","bl"+(LS[k]?"":" off"));e.setAttribute("data-b",b);e.style.setProperty("--d",(i*.35)+"s");tw.append(e)}));
+ tx.append(tw,h("p","empty","الأدوات بتتفتح لما تنهي شرح المحاضرة اللي بتتكلم عنها."));B.append(tx);
+ // certificates
+ const cx=h("div","box"),chh=h("div","sech");chh.append(I("crown","sm"),h("h3","","شهاداتي"));cx.append(chh);let nc=0;
+ ex.forEach(l=>{if(LS[l.id]&&R[l.id]){nc++;const c=h("div","cert");c.append(I("medal","sm"));const d=h("div");d.append(h("b","","شهادة المحاضرة "+l.id),h("small","",l.title));c.append(d);const b=h("button","btn sm2");b.innerHTML=icon("download");b.append("تحميل");b.onclick=()=>cert(l,R[l.id]);c.append(b);cx.append(c)}});
+ if(!nc)cx.append(h("p","empty","هتتفتح لك شهادة كل محاضرة بعد ما تنهي الشرح والاختبار."));B.append(cx);
+ // notes
+ const nx2=h("div","box"),nh=h("div","sech");nh.append(I("note","sm"),h("h3","","ملاحظاتي"));nx2.append(nh);
+ notes().forEach(([l,t])=>{const a=h("a","nt");a.href="lesson?l="+l.id;a.append(h("b","","المحاضرة "+l.id),h("small","",t.length>110?t.slice(0,110)+"…":t));nx2.append(a)});
+ if(!nn)nx2.append(h("p","empty","ملاحظاتك اللي بتكتبها في صفحة الشرح بتظهر هنا."));B.append(nx2);
+ dash.append(A,B);v.append(dash);fillIcons();fillBrands();
+}
+main();
+</script>
+</body>
+</html>

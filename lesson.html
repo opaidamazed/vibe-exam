@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح المحاضرة | Vibe Coding</title>
+<meta name="theme-color" content="#0d1020">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.pt{position:fixed;top:0;left:0;right:0;height:4px;z-index:30}.pt b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral),var(--vio));box-shadow:0 0 14px var(--coral)}
+.muted{color:var(--mute);font-size:15px}
+.lh0{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;min-height:62vh}
+.lh0 h1{margin:8px 0 12px;font-size:clamp(36px,5.6vw,62px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.meta span{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:1px 14px 1px 12px}
+.cta2{display:flex;gap:12px;flex-wrap:wrap}
+.orbit{--w:min(380px,84vw);position:relative;width:var(--w);height:var(--w);margin:0 auto}
+.orbit:before{content:"";position:absolute;inset:8%;border:1.5px dashed var(--line);border-radius:50%;animation:spin 60s linear infinite reverse}
+.orbit:after{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.28),transparent 62%);z-index:-1;animation:pul 5s ease-in-out infinite}
+@keyframes pul{50%{transform:scale(1.12);opacity:.7}}
+.core{position:absolute;inset:0;margin:auto;animation:pul2 4s ease-in-out infinite;box-shadow:0 0 60px -10px var(--vio)}
+@keyframes pul2{50%{transform:scale(1.07)}}
+.sat{position:absolute;inset:0;animation:spin 30s linear infinite}
+.pos{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(calc(var(--a)*1deg)) translateY(calc(var(--w)*-.42))}
+.pos .bl{position:absolute;margin:-26px;animation:unspin 30s linear infinite;transform:rotate(calc(var(--a)*-1deg))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unspin{to{transform:rotate(calc(var(--a)*-1deg - 360deg))}}
+.lay{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:start;margin-top:40px}
+.toc{position:sticky;top:20px;display:grid;gap:6px;border:1.5px solid var(--line);border-radius:22px;padding:14px;background:rgba(244,242,255,.04)}
+.toc h4{font:400 19px Lalezar;padding:4px 8px 8px;color:var(--sun)}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;font-size:14.5px;line-height:1.4;color:var(--mute);transition:all .2s}
+.toc a i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:400 14px Lalezar;font-style:normal;border:1.5px solid var(--line)}
+.toc a.on{background:rgba(255,209,102,.12);color:var(--paper)}.toc a.on i{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.toc a.seen i{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.ls{margin-bottom:34px;scroll-margin-top:24px;opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.ls.in{opacity:1;transform:none}
+.shd{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.shd h2{flex:1;min-width:200px;font-size:clamp(24px,3.4vw,32px)}
+.shd .nb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sun),var(--coral));color:var(--ink);font:400 21px Lalezar}
+.shd .bls{display:flex;gap:10px}
+.card2{border:1.5px solid var(--line);border-radius:26px;background:rgba(244,242,255,.04);padding:26px 28px}
+.lb p{margin:0 0 12px}.lb strong{color:#fff}
+.lb h3{display:flex;align-items:center;gap:12px;margin:26px 0 8px;font-size:21px}
+.lb ul,.lb ol{list-style:none;padding:0;margin:12px 0}
+.lb ul>li{position:relative;padding-inline-start:26px;margin:11px 0;opacity:0;transform:translateX(14px)}
+.lb ul>li:before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:10px;height:10px;border-radius:50%;background:var(--c,var(--sun))}
+.lb ul>li:nth-child(5n+1){--c:var(--coral)}.lb ul>li:nth-child(5n+2){--c:var(--sun)}.lb ul>li:nth-child(5n+3){--c:var(--mint)}.lb ul>li:nth-child(5n+4){--c:var(--sky)}.lb ul>li:nth-child(5n+5){--c:var(--vio)}
+.lb ul>li.hb{padding-inline-start:0}.lb ul>li.hb:before{display:none}
+.ls.in .lb li{animation:li .55s forwards;animation-delay:calc(var(--k,0)*80ms + .15s)}
+@keyframes li{to{opacity:1;transform:none}}
+.lb ol{counter-reset:o}
+.lb ol>li{counter-increment:o;position:relative;border:1.5px solid var(--line);border-radius:16px;background:rgba(244,242,255,.03);padding:12px 16px;padding-inline-start:62px;margin:10px 0;opacity:0;transform:translateY(12px)}
+.lb ol>li:before{content:counter(o);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--vio));color:#fff;font:400 20px Lalezar}
+.ls.in .lb ol>li{animation:li .55s forwards;animation-delay:calc(var(--k,0)*90ms + .15s)}
+.lb code{background:rgba(244,242,255,.1);border-radius:8px;padding:0 8px;font:600 .92em ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;color:var(--sun)}
+.lb li .bl.s{margin-inline-end:10px}
+.lb .sumli{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:rgba(6,214,160,.05)}.lb .sumli:before{display:none}.lb .sumli .ic{flex:none;font-size:24px;margin-top:2px}
+.note{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,rgba(255,209,102,.1),rgba(255,107,107,.08));border-color:rgba(255,209,102,.35)}.note p{color:var(--paper)}
+.notes textarea{width:100%;min-height:130px;margin-top:10px;background:rgba(244,242,255,.05);border:1.5px solid var(--line);border-radius:16px;color:var(--paper);font:inherit;padding:14px 16px;resize:vertical;outline:0;letter-spacing:0;text-align:start;animation:none;font-size:16px}
+.notes textarea:focus{border-color:var(--sun)}
+.sav{color:var(--mint);font-size:13px;min-height:20px}
+.fin{text-align:center;position:relative;overflow:visible;background:radial-gradient(70% 140% at 50% 0,rgba(123,97,255,.26),transparent),rgba(244,242,255,.04)}
+.fin h2{margin:8px 0 4px}.fin p{color:var(--mute);margin-bottom:18px}
+.fin .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cf{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:3px;background:var(--c);pointer-events:none;animation:cf 1.1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@media(max-width:900px){.lh0{grid-template-columns:1fr;min-height:0;gap:10px}.orbit{--w:min(300px,84vw)}.lay{grid-template-columns:1fr;gap:16px}.toc{position:sticky;top:0;z-index:10;display:flex;overflow-x:auto;border-radius:16px;padding:8px;background:rgba(13,16,32,.92);backdrop-filter:blur(10px)}.toc h4{display:none}.toc a{white-space:nowrap;flex:none}.card2{padding:20px}}
+@media(prefers-reduced-motion:reduce){.ls,.lb li{opacity:1!important;transform:none!important;animation:none!important}.sat,.pos .bl,.orbit:before,.orbit:after,.core,.bl{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="pt"><b id="pb"></b></div>
+<div class="wrap">
+<div class="nav"><a class="brand" href="app">Vibe<span class="grad">Coding</span></a><span class="usr"><a class="stu" href="me" title="ملفي الشخصي" aria-label="ملفي الشخصي" data-i="student"></a><button class="btn ghost sm" id="out">خروج</button></span></div>
+<header class="lh0">
+<div>
+<a class="muted" id="bk" href="app">← المحاضرات</a>
+<div style="margin-top:14px"><span class="chip" id="chip"></span></div>
+<h1 id="ttl"></h1>
+<div class="meta" id="mt"></div>
+<div class="cta2"><a class="btn" href="#s1">ابدأ القراءة</a><a class="btn ghost" id="toExam" href="exam">اختبر نفسك</a></div>
+</div>
+<div class="orbit" id="orb" aria-hidden="true"></div>
+</header>
+<div class="lay"><aside class="toc" id="toc"></aside><main id="ct"></main></div>
+</div>
+<script src="data/icons.js"></script>
+<script src="data/brands.js"></script>
+<script src="data/config.js"></script>
+<script src="data/lectures.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const I=(n,c)=>{const e=h("span","ico "+(c||""));e.innerHTML=icon(n);return e};
+const chip=(n,t)=>{const s=h("span");s.innerHTML=icon(n);s.append(t);return s};
+let S=null;try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
+if(!S)location.replace("./");
+const ID=+(new URLSearchParams(location.search).get("l")||1);
+$("out").onclick=()=>{localStorage.removeItem("vc");location.href="./"};
+const sc=document.createElement("script");sc.src="data/lessons/lec"+ID+".js";sc.onload=init;sc.onerror=()=>location.replace("app");document.head.append(sc);
+async function init(){
+ const LS=window.LESSON,LEC=LECTURES.find(l=>l.id==ID)||{};
+ document.title="شرح: "+LS.title;
+ $("bk").href="app#"+ID;$("toExam").href="exam?l="+ID;
+ $("chip").textContent="شرح المحاضرة "+ID;$("ttl").textContent=LS.title.replace(/^المحاضرة [^:]+:\s*/,"");
+ const mt=$("mt");mt.append(chip("clock","قراءة "+LS.min+" دقايق"),chip("blocks",LS.sections.length+" أقسام"),chip("quiz","اختبار بعد الشرح"));
+ // orbit
+ const orb=$("orb"),core=I("book","xl core");orb.append(core);
+ const sat=h("div","sat");LS.hero.forEach((b,i)=>{const a=Math.round(360/LS.hero.length*i),p=h("div","pos");p.style.setProperty("--a",a);const t=h("span","bl");t.setAttribute("data-b",b);t.style.setProperty("--a",a);p.append(t);sat.append(p)});orb.append(sat);
+ // sections
+ const toc=$("toc"),ct=$("ct");toc.append(h("h4","","محتوى الشرح"));
+ LS.sections.forEach((s,i)=>{
+  const a=h("a");a.href="#"+s.id;a.append(h("i","",s.n||"✓"),h("span","",s.title));toc.append(a);
+  const sec=h("section","ls");sec.id=s.id;
+  const hd=h("div","shd");hd.append(I(s.icon,"lg"));
+  const nb=h("span","nb",s.n||"✓");const t=h("h2","",s.title);hd.append(nb,t);
+  if(s.brands.length){const bs=h("div","bls");s.brands.slice(0,4).forEach((b,k)=>{const x=h("span","bl");x.setAttribute("data-b",b);x.style.setProperty("--d",(k*.4)+"s");bs.append(x)});hd.append(bs)}
+  const body=h("div","card2 lb");body.innerHTML=s.html;
+  const last=i===LS.sections.length-1&&/ملخص/.test(s.title);
+  body.querySelectorAll("li").forEach((li,k)=>{li.style.setProperty("--k",k);if(li.querySelector(":scope>.bl.s"))li.classList.add("hb");
+   if(last&&li.parentElement.tagName=="UL"){li.classList.add("sumli");li.innerHTML=icon("check")+"<span>"+li.innerHTML+"</span>"}});
+  sec.append(hd,body);ct.append(sec)});
+ // note + my notes + finish
+ if(LS.note){const n=h("div","card2 note ls");n.append(I("bulb","lg"),h("p","",LS.note));ct.append(n)}
+ const nk="vn:"+S.code+":"+ID,nt=h("div","card2 notes ls"),nh=h("div","shd");nh.append(I("note","lg"),h("h2","","ملاحظاتي"));
+ const ta=h("textarea");ta.placeholder="اكتب ملاحظاتك على المحاضرة هنا، وبتتحفظ تلقائي على جهازك.";try{ta.value=localStorage.getItem(nk)||""}catch(e){}
+ const sv=h("div","sav");let tm;ta.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(nk,ta.value);sv.textContent="تم الحفظ ✓";setTimeout(()=>sv.textContent="",1500)}catch(e){}},400)};
+ nt.append(nh,ta,sv);ct.append(nt);
+ const fin=h("div","card2 fin ls");ct.append(fin);
+ icon&&fillIcons();fillBrands();
+ // reveal + toc + progress
+ const secs=[...document.querySelectorAll(".ls")],links=[...toc.querySelectorAll("a")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});secs.forEach(s=>io.observe(s));
+ const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=LS.sections.findIndex(x=>x.id==e.target.id);links.forEach((a,i)=>{a.classList.toggle("on",i===k);if(i<=k)a.classList.add("seen")})}}),{rootMargin:"-35% 0px -55% 0px"});
+ LS.sections.forEach(s=>act.observe($(s.id)));
+ addEventListener("scroll",()=>{const d=document.documentElement;$("pb").style.width=Math.min(100,scrollY/(d.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+ // state from server
+ let lessons={};
+ try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
+  if(r.status==401){localStorage.removeItem("vc");location.replace("./");return}
+  const j=await r.json();lessons=j.lessons||{}}catch(e){}
+ const hasExam=!!LEC.exam;
+ function drawFin(done){
+  fin.innerHTML="";fin.append(I(done?"trophy":"rocket","xl"));
+  fin.append(h("h2","",done?"خلّصت شرح المحاضرة":"خلّصت القراءة؟"),h("p","",done?"سُجّل إنجازك في ملفك الشخصي. الخطوة الجاية الاختبار.":"اضغط إنهاء الشرح عشان يتسجّل في تقدّمك."));
+  const row=h("div","row");
+  if(!done){const b=h("button","btn","إنهاء الشرح");b.onclick=async()=>{b.disabled=true;try{const r=await fetch(API+"/progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code,lec:ID})});if(!r.ok)throw 0;lessons[ID]=(await r.json()).done;drawFin(true);burst()}catch(e){b.disabled=false;b.textContent="تعذّر الحفظ، حاول تاني"}};row.append(b)}
+  else{if(hasExam){const a=h("a","btn","ابدأ الاختبار");a.href="exam?l="+ID;row.append(a)}}
+  const m=h("a","btn ghost","ملفي الشخصي");m.href="me";row.append(m);fin.append(row)}
+ function burst(){const cs=["#ff6b6b","#ffd166","#06d6a0","#4cc9f0","#7b61ff"];for(let i=0;i<26;i++){const c=h("i","cf"),an=Math.random()*Math.PI*2,d=90+Math.random()*130;c.style.setProperty("--c",cs[i%5]);c.style.setProperty("--x",Math.cos(an)*d+"px");c.style.setProperty("--y",Math.sin(an)*d-40+"px");fin.append(c);setTimeout(()=>c.remove(),1200)}}
+ drawFin(!!lessons[ID]);
+ fillIcons();
+}
+</script>
+</body>
+</html>
