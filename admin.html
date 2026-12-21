@@ -22,7 +22,7 @@ input.l{direction:ltr;text-align:left}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .top h1{font-size:clamp(32px,5vw,46px)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
-.stats .box{padding:14px 18px}.stats b{display:block;font:400 40px/1.1 Lalezar}.stats span{color:var(--mute);font-size:14px}
+.stats .box{padding:14px 18px;position:relative}.stats .ico{position:absolute;left:14px;top:14px}.stats b{display:block;font:400 40px/1.1 Lalezar}.stats span{color:var(--mute);font-size:14px}
 .tabs{display:flex;gap:8px;margin-bottom:16px}
 .tabs button{background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;font:600 16px "IBM Plex Sans Arabic";padding:6px 22px;cursor:pointer}
 .tabs button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
@@ -60,10 +60,10 @@ td small{display:block;color:var(--mute);font-size:13px}
 <div id="ds" hidden>
 <div class="top"><h1>نتائج <span class="grad">المتدربين</span></h1><div><button class="sm" id="rf">تحديث</button> <button class="sm" id="out">خروج</button></div></div>
 <div class="stats">
-<div class="box"><b id="s1">0</b><span>متدرب</span></div>
-<div class="box"><b id="s2">0</b><span>تسليم</span></div>
-<div class="box"><b id="s3">0%</b><span>المتوسط</span></div>
-<div class="box"><b id="s4">0%</b><span>أعلى نتيجة</span></div>
+<div class="box"><span class="ico sm" data-i="users"></span><b id="s1">0</b><span>متدرب</span></div>
+<div class="box"><span class="ico sm" data-i="quiz"></span><b id="s2">0</b><span>تسليم</span></div>
+<div class="box"><span class="ico sm" data-i="chart"></span><b id="s3">0%</b><span>المتوسط</span></div>
+<div class="box"><span class="ico sm" data-i="trophy"></span><b id="s4">0%</b><span>أعلى نتيجة</span></div>
 </div>
 <div class="tabs"><button class="on" data-t="t">المتدربون</button><button data-t="r">النتائج</button></div>
 
@@ -79,6 +79,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 </section>
 </div>
 </div>
+<script src="data/icons.js"></script>
 <script src="data/config.js"></script>
 <script src="data/lectures.js"></script>
 <script>

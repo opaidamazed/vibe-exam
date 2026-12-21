@@ -12,64 +12,138 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-.lec{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s,border-color .2s}
-.lec:hover{transform:translateY(-4px);border-color:var(--sun)}.lec.soon{opacity:.45;cursor:default}.lec.soon:hover{transform:none;border-color:var(--line)}
-.num{font:400 44px/1 Lalezar;color:var(--sun)}
-.lec h3{font-size:20px}.lec p{color:var(--mute);font-size:15px;flex:1}
-.st{font-size:14px;font-weight:700}.st.ok{color:var(--mint)}.st.go{color:var(--sun)}.st.no{color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 30px;max-width:420px}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .8s}
-ul{margin:10px 0 0;padding-inline-start:22px}li{margin:6px 0}
-.back{color:var(--mute);font-size:15px;display:inline-block;margin-bottom:18px}
-.sec{margin-top:18px}.sec h3{font-size:20px;margin-bottom:4px}.muted{color:var(--mute);font-size:15px}
-.files a{display:block;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;margin-top:8px}.files a:hover{border-color:var(--sun)}
-.res{font:400 30px Lalezar;color:var(--mint)}
+.usr{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--mint),var(--sky),var(--vio),var(--coral));display:grid;place-items:center;font:400 20px Lalezar;color:var(--ink)}
+.muted{color:var(--mute);font-size:15px}
+.eyebrow{color:var(--a,var(--sun));font-weight:700;font-size:14px}
+.hero2{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch;margin-bottom:34px}
+.hero2 h1{margin:4px 0 0}.hero2 .lead{margin:8px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;background:rgba(244,242,255,.03)}
+.stat b{display:block;font:400 26px/1.1 Lalezar}.stat span{color:var(--mute);font-size:13.5px}
+.prog{display:flex;align-items:center;gap:20px;justify-content:center;background:radial-gradient(80% 120% at 100% 0,rgba(255,209,102,.12),transparent),rgba(244,242,255,.04)}
+.prog h3{font-size:20px}
+.rg{position:relative;flex:none}.rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:9;stroke-linecap:round}.rg .tr{stroke:var(--line)}.rg .pr{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.rg span{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--s)*.27) Lalezar}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.flt button{background:transparent;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;font:600 15px "IBM Plex Sans Arabic";padding:5px 18px;cursor:pointer;transition:all .15s}
+.flt button:hover{border-color:var(--sun);color:var(--paper)}.flt button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.road{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;animation:in .5s both;animation-delay:calc(var(--n)*90ms)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.rail{position:relative;display:flex;justify-content:center;align-self:stretch}
+.node{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 22px Lalezar;background:var(--ink);border:2.5px solid var(--a);color:var(--a);font-size:22px;margin-top:22px}
+.node .ic{font-size:26px}
+.step:not(:last-child) .rail:after{content:"";position:absolute;top:68px;bottom:-40px;width:2.5px;border-radius:2px;background:linear-gradient(var(--a),var(--line))}
+.lcard{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border-radius:24px;border:1.5px solid var(--line);background:rgba(244,242,255,.04);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.lcard:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--a);opacity:.9}
+.lcard:hover,.lcard:focus-visible{transform:translateY(-4px);border-color:var(--a);box-shadow:0 22px 44px -26px var(--a)}
+.lcard.soon{opacity:.5;cursor:default}.lcard.soon:hover{transform:none;border-color:var(--line);box-shadow:none}.lcard.soon:before{opacity:.25}
+.lb h3{font-size:22px;line-height:1.3;margin:2px 0 4px}.lb p{color:var(--mute);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta span{display:inline-flex;gap:7px;align-items:center;font-size:13.5px;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:1px 12px 1px 11px}
+.side{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:76px}
+.badge{font-size:13px;font-weight:700;border-radius:99px;padding:1px 14px}
+.badge.go{background:rgba(255,209,102,.16);color:var(--sun)}.badge.ok{background:rgba(6,214,160,.16);color:var(--mint)}.badge.no{background:rgba(244,242,255,.08);color:var(--mute)}
+.ico.go{border:0;background:none;box-shadow:none;transition:transform .2s}.lcard:hover .ico.go{transform:translateX(-5px)}
+.back{color:var(--mute);font-size:15px;display:inline-block;margin-bottom:16px}.back:hover{color:var(--paper)}
+.lhead{display:flex;gap:20px;align-items:center;margin-bottom:26px}.lhead h1{font-size:clamp(34px,5vw,52px);margin-top:4px}.lhead .lead{margin:6px 0 0}
+.lgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.col{display:grid;gap:18px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:12px}.sech h3{font-size:21px}
+.topics{list-style:none;padding:0;display:grid;gap:12px}.topics li{display:flex;gap:12px;align-items:flex-start;line-height:1.6}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:9px}
+.files a{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;margin-top:8px}.files a:hover{border-color:var(--sun)}
+.xres{display:flex;gap:18px;align-items:center}.xres h3{font:400 28px Lalezar;color:var(--mint)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.pn a{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:99px;padding:6px 18px 6px 8px;font-weight:600}.pn a:hover{border-color:var(--sun)}
+.pn .flip .ic{transform:scaleX(-1)}
+.empty{color:var(--mute);text-align:center;padding:36px 0}
+@media(max-width:860px){.hero2,.lgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{flex-direction:column;text-align:center;gap:6px;padding:10px 6px}.lcard{grid-template-columns:auto 1fr;}.side{grid-column:1/-1;flex-direction:row;justify-content:space-between;width:100%}.lhead{flex-direction:column;align-items:flex-start}.step{grid-template-columns:36px 1fr;gap:10px}.node{width:36px;height:36px;font-size:18px}.step:not(:last-child) .rail:after{top:58px}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="nav"><a class="brand" href="#">Vibe<span class="grad">Coding</span></a><span><span id="who" class="muted"></span> <button class="btn ghost sm" id="out">خروج</button></span></div>
+<div class="nav"><a class="brand" href="#">Vibe<span class="grad">Coding</span></a><span class="usr"><span class="av" id="av"></span><span id="who" class="muted"></span> <button class="btn ghost sm" id="out">خروج</button></span></div>
 <div id="v"></div>
 </div>
+<script src="data/icons.js"></script>
 <script src="data/config.js"></script>
 <script src="data/lectures.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
-let S=null,R={};
+const I=(n,c)=>{const e=h("span","ico "+(c||""));e.innerHTML=icon(n);return e};
+const chip=(n,t)=>{const s=h("span");s.innerHTML=icon(n);s.append(t);return s};
+const ACC=["coral","sun","mint","sky","vio"];
+let S=null,R={},flt="all";
 try{S=JSON.parse(localStorage.getItem("vc")||"null")}catch(e){}
 if(!S)location.replace("./");
-$("who").textContent=S.name;
+const who=()=>{$("who").textContent=S.name;$("av").textContent=(S.name.trim()[0]||"م")};who();
 $("out").onclick=()=>{localStorage.removeItem("vc");location.href="./"};
+function ring(p,s,col){
+ const c=2*Math.PI*42,d=h("div","rg");d.style.width=d.style.height=s+"px";d.style.setProperty("--s",s+"px");
+ d.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="tr"/><circle cx="50" cy="50" r="42" class="pr" style="stroke:'+col+';stroke-dasharray:'+c.toFixed(1)+';stroke-dashoffset:'+c.toFixed(1)+'"/></svg><span></span>';
+ d.lastChild.textContent=p+"%";const pr=d.querySelector(".pr");requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.style.strokeDashoffset=(c*(1-p/100)).toFixed(1)}));return d}
+function meta(l){const m=h("div","meta");if(l.exam){m.append(chip("clock",l.exam.min+" دقيقة"),chip("quiz",l.exam.q+" سؤال"))}m.append(chip("file",(l.files||[]).length+" ملف"));return m}
+function item(l,idx,n){
+ const r=R[l.id],st=h("div","step");st.style.setProperty("--a","var(--"+ACC[idx%5]+")");st.style.setProperty("--n",n);
+ const rail=h("div","rail"),nd=h("div","node");if(r)nd.innerHTML=icon("check");else if(l.soon)nd.innerHTML=icon("lock");else nd.textContent=l.id;rail.append(nd);
+ const c=h("div","lcard"+(l.soon?" soon":""));c.append(I(l.soon?"lock":"book","lg"));
+ const b=h("div","lb");b.append(h("span","eyebrow","المحاضرة "+l.id),h("h3","",l.title),h("p","",l.desc));if(!l.soon)b.append(meta(l));c.append(b);
+ const sd=h("div","side");
+ if(l.soon)sd.append(h("span","badge no","قريبًا"));
+ else if(r)sd.append(ring(r.pct,64,"var(--mint)"),h("span","badge ok","تم"));
+ else{sd.append(h("span","badge go","متاحة"),I("go","sm go"))}
+ c.append(sd);
+ if(!l.soon){c.tabIndex=0;c.setAttribute("role","link");c.onclick=()=>{location.hash=l.id};c.onkeydown=e=>{if(e.key=="Enter")c.click()}}
+ st.append(rail,c);return st}
+function road(box){
+ box.innerHTML="";let n=0;
+ const L=LECTURES.map((l,i)=>[l,i]).filter(([l])=>flt=="all"||(flt=="open"&&!l.soon&&!R[l.id])||(flt=="done"&&R[l.id])||(flt=="soon"&&l.soon));
+ if(!L.length){box.append(h("div","empty","مفيش محاضرات في القسم ده."));return}
+ L.forEach(([l,i])=>box.append(item(l,i,n++)))}
 function list(){
- const v=$("v");v.innerHTML="";
- const total=LECTURES.filter(l=>l.exam).length,done=LECTURES.filter(l=>R[l.id]).length;
- v.append(h("h1","","أهلاً "+S.name),h("p","lead","محاضراتك واختباراتك في مكان واحد. أنجزت "+done+" من "+total+"."));
- const bar=h("div","bar"),b=h("b");b.style.width=(total?done/total*100:0)+"%";bar.append(b);v.append(bar);
- const g=h("div","grid");
- LECTURES.forEach(l=>{const c=h("div","box lec"+(l.soon?" soon":""));c.append(h("span","num",String(l.id).padStart(2,"0")),h("h3","",l.title),h("p","",l.desc));
-  const r=R[l.id];c.append(h("span","st "+(l.soon?"no":r?"ok":"go"),l.soon?"قريبًا":r?"تم · نتيجتك "+r.pct+"%":"متاحة"));
-  if(!l.soon)c.onclick=()=>location.hash=l.id;g.append(c)});
- v.append(g);
+ const v=$("v");v.innerHTML="";v.style.removeProperty("--a");
+ const ex=LECTURES.filter(l=>l.exam),total=ex.length,dn=ex.filter(l=>R[l.id]),done=dn.length;
+ const avg=done?Math.round(dn.reduce((s,l)=>s+R[l.id].pct,0)/done):null,pct=total?Math.round(done/total*100):0;
+ const hero=h("div","hero2"),left=h("div");
+ left.append(h("span","chip","منصة المتدرب"),h("h1","","أهلاً "+S.name.trim().split(/\s+/)[0]),h("p","lead","اختار محاضرتك وكمّل رحلتك من حيث وقفت."));
+ const stats=h("div","stats");
+ [["book","متاحة",total],["check","منجزة",done],["trophy","متوسطك",avg===null?"-":avg+"%"]].forEach(([i,l,x])=>{const s=h("div","stat");s.append(I(i,"sm"));const t=h("div");t.append(h("b","",String(x)),h("span","",l));s.append(t);stats.append(s)});
+ left.append(stats);
+ const pc=h("div","box prog");pc.append(ring(pct,128,"var(--sun)"));const pt=h("div");pt.append(h("h3","","تقدّمك في الكورس"),h("p","muted",done+" من "+total+" اختبار"));pc.append(pt);
+ hero.append(left,pc);v.append(hero);
+ const f=h("div","flt");[["all","الكل"],["open","متاحة"],["done","منجزة"],["soon","قريبًا"]].forEach(([k,t])=>{const b=h("button",flt==k?"on":"",t);b.onclick=()=>{flt=k;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));road(rd)};f.append(b)});
+ const rd=h("div","road");v.append(f,rd);road(rd);
 }
+function secTitle(i,t){const d=h("div","sech");d.append(I(i,"sm"),h("h3","",t));return d}
 function lecture(id){
- const l=LECTURES.find(x=>x.id==id);if(!l||l.soon)return list();
- const v=$("v");v.innerHTML="";const a=h("a","back","← كل المحاضرات");a.href="#";
- v.append(a,h("span","chip","المحاضرة "+l.id),h("h1","",l.title),h("p","lead",l.desc));
- const t=h("div","box sec");t.append(h("h3","","هنتكلم عن"));const ul=h("ul");l.topics.forEach(x=>ul.append(h("li","",x)));t.append(ul);v.append(t);
- const f=h("div","box sec files");f.append(h("h3","","الملفات"));
- if(l.files&&l.files.length)l.files.forEach(x=>{const k=h("a","",x.name);k.href=x.url;k.target="_blank";k.rel="noopener";f.append(k)});else f.append(h("p","muted","ملفات المحاضرة هتتضاف هنا قريبًا."));
- v.append(f);
- const e=h("div","box sec");e.append(h("h3","","اختبار المحاضرة"));const r=R[l.id];
- if(r){e.append(h("div","res",r.score+" من "+r.total+" ("+r.pct+"%) · "+r.grade),h("p","muted",r.msg||""),h("p","muted","تم تسليم الاختبار. المحاولة واحدة فقط."))}
- else{e.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam?l="+l.id;b.style.marginTop="14px";e.append(b)}
- v.append(e);
+ const idx=LECTURES.findIndex(x=>x.id==id),l=LECTURES[idx];if(!l||l.soon)return list();
+ const r=R[l.id],v=$("v");v.innerHTML="";v.style.setProperty("--a","var(--"+ACC[idx%5]+")");
+ const bk=h("a","back","← كل المحاضرات");bk.href="#";
+ const hd=h("div","lhead");hd.append(I("book","xl"));const t=h("div");t.append(h("span","chip","المحاضرة "+l.id),h("h1","",l.title),h("p","lead",l.desc),meta(l));hd.append(t);v.append(bk,hd);
+ const g=h("div","lgrid"),tp=h("div","box");tp.append(secTitle("bulb","هنتكلم عن"));
+ const ul=h("ul","topics");l.topics.forEach((x,i)=>{const li=h("li"),d=h("i","dot");d.style.background="var(--"+ACC[i%5]+")";li.append(d,h("span","",x));ul.append(li)});tp.append(ul);
+ const col=h("div","col"),fb=h("div","box files");fb.append(secTitle("file","الملفات"));
+ if(l.files&&l.files.length)l.files.forEach(x=>{const k=h("a");k.innerHTML=icon("link");k.append(x.name);k.href=x.url;k.target="_blank";k.rel="noopener";fb.append(k)});else fb.append(h("p","muted","ملفات المحاضرة هتتضاف هنا قريبًا."));
+ const eb=h("div","box");eb.append(secTitle("quiz","اختبار المحاضرة"));
+ if(r){const x=h("div","xres");x.append(ring(r.pct,104,"var(--mint)"));const y=h("div");y.append(h("h3","",r.grade),h("p","muted",r.score+" من "+r.total),h("p","muted",r.msg||""));x.append(y);eb.append(x,h("p","muted","تم تسليم الاختبار، والمحاولة واحدة فقط."))}
+ else{eb.append(h("p","muted",l.exam.q+" سؤال، "+l.exam.min+" دقيقة، محاولة واحدة. وموقع كامل بيتبني مع إجاباتك."));const b=h("a","btn","ابدأ الاختبار");b.href="exam?l="+l.id;b.style.marginTop="14px";eb.append(b)}
+ col.append(fb,eb);g.append(tp,col);v.append(g);
+ const av=LECTURES.filter(x=>!x.soon),i=av.findIndex(x=>x.id==l.id),pn=h("div","pn");
+ const mk=(x,txt,cls)=>{const a=h("a",cls);a.href="#"+x.id;const s=h("span","ico sm go");s.innerHTML=icon("go");if(cls)a.append(s,txt);else a.append(txt,s);return a};
+ if(av[i+1])pn.append(mk(av[i+1],"المحاضرة "+av[i+1].id+": "+av[i+1].title));else pn.append(h("span"));
+ if(av[i-1])pn.append(mk(av[i-1],"المحاضرة "+av[i-1].id+": "+av[i-1].title,"flip"));
+ v.append(pn);
 }
 function route(){const x=location.hash.slice(1);window.scrollTo(0,0);x?lecture(x):list()}
 addEventListener("hashchange",route);
 (async()=>{
  try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:S.code})});
   if(r.status==401){localStorage.removeItem("vc");location.replace("./");return}
-  const j=await r.json();R=j.results||{};S.name=j.name;$("who").textContent=j.name}catch(e){}
+  const j=await r.json();R=j.results||{};S.name=j.name;who()}catch(e){}
  route();
 })();
 </script>

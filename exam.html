@@ -17,7 +17,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .app{position:relative;max-width:1160px;margin:0 auto;padding:22px;display:grid;gap:34px;grid-template-columns:1fr 1.12fr;align-items:center;min-height:100vh}
 .pane{min-height:580px;display:flex;flex-direction:column}
 .screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
-.facts{display:flex;gap:20px;color:var(--mute);font-size:15px;margin:6px 0 28px}.facts b{color:var(--paper)}
+.facts{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin:6px 0 28px}.facts>span{display:inline-flex;align-items:center;gap:10px}.facts .ico{font-style:normal}.facts b{color:var(--paper)}
 .btn.rdy{animation:rdy 1.4s ease-in-out infinite}@keyframes rdy{50%{transform:scale(1.06);box-shadow:0 0 28px rgba(255,209,102,.5)}}
 .qn{color:var(--mute);font-size:15px}
 .top{display:flex;justify-content:space-between;align-items:center}
@@ -36,6 +36,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .opt em{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:14px;border:1.5px solid var(--line)}
 .tf .opt{justify-content:center;font-size:22px;padding:22px}
 .opt.sel{background:linear-gradient(120deg,var(--sun),var(--coral));border-color:transparent;color:var(--ink);font-weight:700}.opt.sel em{border-color:var(--ink)}
+.fb{letter-spacing:0;text-align:start;font-size:20px}
 .warn{color:var(--coral);font-size:15px;min-height:26px;margin:8px 0}
 .nv2{display:flex;justify-content:space-between}
 .map{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
@@ -81,7 +82,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 <span class="chip" id="lt"></span>
 <h1>ابنِ <span class="grad">موقعك</span><br>وأنت بتجاوب</h1>
 <p class="lead" id="hi"></p>
-<div class="facts"><span><b id="fq"></b> سؤال</span><span><b id="fm"></b> دقيقة</span><span>محاولة واحدة</span></div>
+<div class="facts"><span><i class="ico sm" data-i="quiz"></i><span><b id="fq"></b> سؤال</span></span><span><i class="ico sm" data-i="clock"></i><span><b id="fm"></b> دقيقة</span></span><span><i class="ico sm" data-i="lock"></i><span>محاولة واحدة</span></span></div>
 <button class="btn rdy" id="go" disabled>ابدأ البناء</button>
 <div class="hint" id="ht" style="margin-top:10px"></div>
 </div></div>
@@ -111,6 +112,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 <div class="cap" id="pc"></div>
 </aside>
 </div>
+<script src="data/icons.js"></script>
 <script src="data/config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -148,6 +150,8 @@ async function init(){
   box.innerHTML='<div class="row"><div class="av" aria-hidden="true">✦</div><div class="bub"></div></div><div class="opts"></div>';
   const bub=box.querySelector(".bub"),og=box.querySelector(".opts");
   const reveal=()=>{if(my!==i)return;bub.textContent=q[1];
+   if(q[0]=="f"){og.className="opts";const inp=document.createElement("input");inp.className="fb";inp.placeholder="اكتب إجابتك هنا";inp.value=A[my]||"";inp.maxLength=60;inp.autocomplete="off";inp.dir="auto";let tm;
+    inp.oninput=()=>{const v=inp.value.trim(),was=A[my]!==null;A[my]=v||null;clearTimeout(tm);tm=setTimeout(()=>build(!was&&!!v),350)};og.append(inp);inp.focus({preventScroll:true});return}
    const opts=q[0]=="t"?[[1,"صح"],[0,"خطأ"]]:q.slice(2).map((t,k)=>[k,t]);
    og.className="opts"+(q[0]=="t"?" tf":"");
    opts.forEach(([v,t],k)=>{const b=document.createElement("button");b.className="opt"+(A[i]===v?" sel":"");b.style.animationDelay=(first?k*80:0)+"ms";
@@ -166,7 +170,7 @@ async function init(){
   if(miss&&!sure){sure=true;$("wn").textContent="باقي "+miss+" سؤال بلا إجابة. اضغط تسليم مرة تانية للتأكيد، أو ارجع لها من النقط تحت.";return}
   submit()};
  document.addEventListener("keydown",e=>{
-  if(!$("s1").classList.contains("on"))return;
+  if(!$("s1").classList.contains("on")||e.target.tagName=="INPUT")return;
   const o=[...document.querySelectorAll(".opt")];
   if(/^[1-4]$/.test(e.key)&&o[e.key-1])o[e.key-1].click();
   else if(e.key=="ArrowLeft"&&i<N-1)$("nx").click();else if(e.key=="ArrowRight"&&i>0)$("pv").click()});
